@@ -43,11 +43,15 @@ export const projectCategories: (ProjectCategory | "All")[] = [
   "Other",
 ];
 
-const shots = (offset = 0) =>
-  DUMMY.screens.map((src, i) => ({
-    src: DUMMY.screens[(i + offset) % DUMMY.screens.length],
-    caption: ["Dashboard", "Home page", "Analytics", "Forms", "Mobile view", "Settings"][i],
-  })).slice(0, 6).map((s, i) => ({ ...s, src: s.src, caption: s.caption + ` view ${i + 1}` }));
+const CAPTIONS = ["Dashboard", "Home page", "Analytics", "Forms", "Mobile view", "Settings"];
+
+const shots = (offset = 0): { src: string; caption: string }[] => {
+  const screens = [...DUMMY.screens];
+  return CAPTIONS.map((caption, i) => ({
+    src: screens[(i + offset) % screens.length] ?? screens[0]!,
+    caption,
+  }));
+};
 
 const stack = (
   frontend: string[],
