@@ -1,4 +1,5 @@
-import { DUMMY, RESUME_URL } from "./assets";
+import { RESUME_URL } from "./assets";
+import portraitAsset from "@/assets/portrait.jpg.asset.json";
 
 /** Single source of truth for identity + external links. Replace values only. */
 export const profile = {
