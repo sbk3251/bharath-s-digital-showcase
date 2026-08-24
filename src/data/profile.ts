@@ -11,7 +11,7 @@ export const profile = {
     "I’m an Artificial Intelligence and Data Science student passionate about building intelligent, practical, and impactful solutions. I enjoy developing AI-powered applications, solving programming problems, exploring emerging technologies, and turning ideas into real-world products.",
   location: "Coimbatore, India",
   email: "bharathkumar@example.com", // dummy
-  photo: DUMMY.portrait, // -> "/profile/portrait.jpg"
+  photo: portraitAsset.url,
   resumeUrl: RESUME_URL,
   links: {
     linkedin: "https://www.linkedin.com/in/your-linkedin-handle", // dummy
