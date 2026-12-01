@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Award, Trophy } from "lucide-react";
-import { achievements, achievementTypes, type AchievementType } from "@/data/achievements";
+import { Award, ExternalLink, FileCheck2, Trophy } from "lucide-react";
+import {
+  achievements,
+  achievementFilters,
+  participationTrack,
+  type AchievementTier,
+} from "@/data/achievements";
 import { PageHeader, Section } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { cn } from "@/lib/utils";
@@ -9,16 +14,11 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/achievements")({
   head: () => ({
     meta: [
-      { title: "Achievements — Bharath Kumar S." },
+      { title: "Achievements — Bharath Kumar S" },
       {
         name: "description",
         content:
-          "Hackathon wins, competition placements, recognitions and workshops with event photos and certificates.",
-      },
-      { property: "og:title", content: "Achievements — Bharath Kumar S." },
-      {
-        property: "og:description",
-        content: "Hackathon wins, competitions and recognitions with photos and certificates.",
+          "Hackathon wins, finalist placements (Creatathon Winner, SquidHack’26, SmartAithon’26), and competition track.",
       },
     ],
   }),
@@ -26,85 +26,102 @@ export const Route = createFileRoute("/achievements")({
 });
 
 function AchievementsPage() {
-  const [filter, setFilter] = useState<AchievementType | "All">("All");
-  const shown = filter === "All" ? achievements : achievements.filter((a) => a.type === filter);
+  const [filter, setFilter] = useState<AchievementTier | "All">("All");
+  const shown = filter === "All" ? achievements : achievements.filter((a) => a.tier === filter);
 
   return (
     <>
       <PageHeader
+        indexLabel="04 // RECOGNITION"
         eyebrow="Achievements"
-        title="Hackathons, competitions & recognition"
-        description="Where the projects were tested against the clock, a jury and a room full of other teams."
+        title="Hackathons, Finals & Presentations"
+        description="Verified competition placements, verified certificates, and rapid prototyping across college and national hackathons."
       />
 
-      <Section>
-        <div className="mb-10 flex flex-wrap gap-2">
-          {achievementTypes.map((t) => (
+      <Section
+        indexLabel="01 // PODIUM"
+        eyebrow="Verified Placements"
+        title="Winner & Finalist Highlights"
+      >
+        <div className="mb-8 flex flex-wrap gap-2">
+          {achievementFilters.map((f) => (
             <button
-              key={t}
-              onClick={() => setFilter(t)}
+              key={f}
+              type="button"
+              onClick={() => setFilter(f)}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-sm transition-colors",
-                filter === t
+                "rounded-full border px-4 py-1.5 font-mono text-xs transition-colors",
+                filter === f
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-surface text-muted-foreground hover:text-foreground",
+                  : "border-border bg-surface-2 text-muted-foreground hover:text-foreground",
               )}
             >
-              {t}
+              {f}
             </button>
           ))}
         </div>
 
-        <div className="grid gap-8">
-          {shown.map((a, i) => (
-            <Reveal key={a.id} delay={i * 0.05}>
-              <article className="surface-card grid gap-6 p-6 lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid gap-6 md:grid-cols-3">
+          {shown.map((a, idx) => (
+            <Reveal key={a.id} delay={idx * 0.05}>
+              <article className="surface-card flex h-full flex-col justify-between p-6">
                 <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-primary/12 px-3 py-1 text-xs text-primary">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-medium",
+                        a.tier === "Winner"
+                          ? "bg-primary/15 text-primary"
+                          : "bg-indigo/15 text-indigo",
+                      )}
+                    >
                       <Trophy className="h-3.5 w-3.5" /> {a.position}
                     </span>
-                    <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-                      {a.type}
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground">{a.date}</span>
+                    <Award className="h-4 w-4 text-muted-foreground" />
                   </div>
-                  <h2 className="mt-4 text-xl font-semibold">{a.title}</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {a.event} · {a.organizer}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{a.summary}</p>
-                  <ul className="mt-4 grid gap-2">
-                    {a.details.map((d) => (
-                      <li key={d} className="flex gap-2 text-sm text-muted-foreground">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-5 inline-flex items-center gap-2 text-xs text-muted-foreground">
-                    <Award className="h-3.5 w-3.5 text-primary" /> Certificate on file
-                  </p>
+
+                  <h2 className="mt-5 font-display text-2xl font-bold">{a.title}</h2>
+                  <p className="mt-1 font-mono text-xs text-primary">{a.event}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{a.summary}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  {a.photos.map((src, idx) => (
-                    <img
-                      key={src + idx}
-                      src={src}
-                      alt={`${a.event} photo ${idx + 1}`}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
-                    />
-                  ))}
-                  <img
-                    src={a.certificate}
-                    alt={`${a.title} certificate`}
-                    loading="lazy"
-                    className="col-span-2 aspect-[16/9] w-full rounded-lg border border-border object-cover"
-                  />
-                </div>
+                {a.certificateUrl && (
+                  <a
+                    href={a.certificateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-primary/45 hover:text-primary"
+                  >
+                    <FileCheck2 className="h-3.5 w-3.5 text-primary" /> View Certificate
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        indexLabel="02 // TRACK"
+        eyebrow="Participation"
+        title="Hackathons & Technical Presentations"
+        className="border-t border-border bg-surface/40"
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {participationTrack.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 0.04}>
+              <div className="surface-card flex h-full flex-col justify-between p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-muted-foreground uppercase">
+                    {item.kind}
+                  </span>
+                  <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[11px] text-primary">
+                    {item.highlight}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-base font-semibold">{item.name}</h3>
+              </div>
             </Reveal>
           ))}
         </div>

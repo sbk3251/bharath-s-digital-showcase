@@ -1,80 +1,73 @@
-export type SkillGroup = {
+export type SkillCategory = {
   id: string;
+  code: string;
   title: string;
   description: string;
   items: string[];
 };
 
-export const languages = [
+export const skillCategories: SkillCategory[] = [
   {
-    name: "C",
-    level: "Foundations",
-    description: "Memory, pointers and systems-level thinking behind everything I write.",
+    id: "languages",
+    code: "01 // LANG",
+    title: "Programming Languages",
+    description: "Core systems, object-oriented, scripting, and web languages.",
+    items: ["C", "C++", "Java", "Python", "JavaScript"],
   },
   {
-    name: "C++",
-    level: "Competitive",
-    description: "STL-heavy problem solving and algorithm implementation for contests.",
+    id: "frameworks",
+    code: "02 // STACK",
+    title: "Frameworks & Web",
+    description: "Frontend interfaces, REST backends, and web standards.",
+    items: ["React.js", "Spring Boot", "HTML", "CSS", "REST APIs"],
   },
   {
-    name: "Java",
-    level: "OOP",
-    description: "Object-oriented design, collections and clean class architecture.",
+    id: "ai-spatial",
+    code: "03 // AI & 3D",
+    title: "AI, Vision & Spatial",
+    description: "Computer vision detection, 3D rendering, and interactive GIS mapping.",
+    items: ["YOLO11", "OpenCV", "Three.js", "Leaflet"],
   },
   {
-    name: "Python",
-    level: "Primary",
-    description: "Daily driver for machine learning, data work and backend services.",
-  },
-  {
-    name: "JavaScript",
-    level: "Product",
-    description: "Interfaces, tooling and full-stack product work with the modern web.",
-  },
-];
-
-export const skillGroups: SkillGroup[] = [
-  {
-    id: "frontend",
-    title: "Frontend",
-    description: "Interfaces that feel fast, accessible and considered.",
-    items: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"],
-  },
-  {
-    id: "backend",
-    title: "Backend",
-    description: "APIs and services that hold real product logic.",
-    items: ["Python", "FastAPI", "Flask", "Node.js"],
-  },
-  {
-    id: "aiml",
-    title: "AI / ML",
-    description: "From notebooks and experiments to deployed inference.",
-    items: ["NumPy", "Pandas", "Scikit-learn", "TensorFlow", "XGBoost"],
-  },
-  {
-    id: "database",
-    title: "Database",
-    description: "Modelling and querying data at product scale.",
-    items: ["MySQL", "PostgreSQL", "MongoDB"],
+    id: "databases",
+    code: "04 // DATA",
+    title: "Databases & Geospatial",
+    description: "Relational and spatial storage for production and analytical apps.",
+    items: ["MySQL", "SQLite", "PostGIS"],
   },
   {
     id: "tools",
-    title: "Tools",
-    description: "The workflow around shipping software.",
-    items: ["Git", "GitHub", "VS Code", "Figma", "Docker"],
+    code: "05 // TOOLS",
+    title: "Tools & Collaboration",
+    description: "Version control, technical documentation, and UI prototyping.",
+    items: ["Git", "GitHub", "MIT Confluence", "Figma", "Canva"],
+  },
+  {
+    id: "concepts",
+    code: "06 // CORE",
+    title: "Core CS Foundations",
+    description: "Problem-solving paradigms and maintainable software architecture.",
+    items: ["DSA", "OOPS"],
   },
 ];
 
-export const featuredSkills = [
-  "C",
-  "C++",
-  "Java",
+export const coreSkillTags = [
   "Python",
+  "Java",
+  "C++",
+  "C",
   "JavaScript",
-  "React",
-  "FastAPI",
-  "Machine Learning",
-  "Git",
+  "React.js",
+  "Spring Boot",
+  "YOLO11",
+  "OpenCV",
+  "Three.js",
+  "Leaflet",
+  "PostGIS",
+  "MySQL",
+  "SQLite",
+  "DSA",
+  "OOPS",
   "GitHub",
+  "Figma",
 ];

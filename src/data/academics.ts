@@ -1,5 +1,3 @@
-import { DUMMY } from "./assets";
-
 export type TimelineEntry = {
   id: string;
   level: string;
@@ -8,99 +6,74 @@ export type TimelineEntry = {
   period: string;
   score: string;
   detail: string;
-  points: string[];
 };
 
 export const academicTimeline: TimelineEntry[] = [
   {
-    id: "school-10",
-    level: "10th Standard",
-    institution: "Sri Vidya Matriculation Hr. Sec. School", // dummy
-    field: "State Board",
-    period: "2020 – 2021",
-    score: "91% · 454 / 500",
-    detail: "Built the fundamentals — mathematics, science and my first lines of code.",
-    points: [
-      "School topper in Mathematics",
-      "First exposure to programming through a computer club",
-      "Science exhibition finalist",
-    ],
-  },
-  {
-    id: "school-12",
-    level: "12th Standard",
-    institution: "Sri Vidya Matriculation Hr. Sec. School", // dummy
-    field: "Computer Science with Mathematics",
-    period: "2022 – 2023",
-    score: "94% · 562 / 600",
-    detail: "Chose Computer Science and started self-learning Python and web basics.",
-    points: [
-      "Top 5 in school for Computer Science",
-      "Completed first personal projects in Python",
-      "Cleared engineering counselling with a top-tier rank",
-    ],
-  },
-  {
     id: "college",
-    level: "B.Tech",
+    level: "B.Tech — Artificial Intelligence and Data Science",
     institution: "Sri Eshwar College of Engineering",
     field: "Artificial Intelligence & Data Science",
     period: "2025 – 2029",
-    score: "CGPA 9.43",
+    score: "9.34 CGPA (II)",
     detail:
-      "Deep-diving into machine learning, data engineering and product development while competing in hackathons.",
-    points: [
-      "Consistent department rank holder",
-      "Active member of the AI & coding club",
-      "Multiple hackathon finals and a first prize",
-    ],
+      "Pursuing undergraduate engineering in AI & Data Science while building computer vision, geospatial, and full-stack software systems.",
+  },
+  {
+    id: "hslc",
+    level: "HSLC (12th Standard)",
+    institution: "Nachiar Vidyalayam Higher Secondary School",
+    field: "Higher Secondary",
+    period: "2024 – 2025",
+    score: "94%",
+    detail: "Completed Higher Secondary School Certificate with 94%.",
+  },
+  {
+    id: "sslc",
+    level: "SSLC (10th Standard)",
+    institution: "Vivekananthaa Vithyalayaa Matric School",
+    field: "Secondary School",
+    period: "2022 – 2023",
+    score: "91%",
+    detail: "Completed Secondary School Leaving Certificate with 91%.",
   },
 ];
 
 export const academicHighlights = [
-  { label: "10th Percentage", value: "91%", note: "454 / 500" },
-  { label: "12th Percentage", value: "94%", note: "562 / 600" },
-  { label: "Current CGPA", value: "9.43", note: "Up to latest semester" },
   { label: "Degree", value: "B.Tech AI & DS", note: "2025 – 2029" },
+  { label: "Current CGPA", value: "9.34", note: "Sri Eshwar College of Engineering" },
+  { label: "HSLC Score", value: "94%", note: "Nachiar Vidyalayam (2024 – 2025)" },
+  { label: "SSLC Score", value: "91%", note: "Vivekananthaa Vithyalayaa (2022 – 2023)" },
 ];
 
-export const areasOfStudy = [
+export const coreAcademicFocus = [
   {
-    title: "Artificial Intelligence",
-    description: "Search, reasoning, knowledge representation and modern agentic systems.",
-  },
-  {
-    title: "Machine Learning",
-    description: "Supervised, unsupervised and ensemble methods with real datasets.",
-  },
-  {
-    title: "Data Science",
-    description: "Data wrangling, feature engineering, visualization and statistical inference.",
+    title: "Artificial Intelligence & Computer Vision",
+    description:
+      "Applying YOLO11 and OpenCV for real-world visual defect detection and risk analysis.",
   },
   {
     title: "Data Structures & Algorithms",
-    description: "Problem solving across arrays, graphs, trees, DP and complexity analysis.",
+    description:
+      "Consistent problem-solving across LeetCode, SkillRack, and CodeChef in C++ and Java.",
   },
   {
     title: "Object-Oriented Programming",
-    description: "Design principles, SOLID, and clean abstractions in Java and C++.",
+    description:
+      "Structured software architecture using Java, C++, and Spring Boot backend services.",
   },
   {
     title: "Database Management Systems",
-    description: "Relational modelling, normalization, SQL optimization and NoSQL stores.",
+    description: "Relational and spatial data modeling across MySQL, SQLite, and PostGIS.",
   },
   {
-    title: "Web Development",
-    description: "Modern frontend engineering with React plus API design on the backend.",
+    title: "Full Stack Web Engineering",
+    description:
+      "Building interactive React.js, JavaScript, and Spring Boot applications end to end.",
   },
   {
-    title: "Mathematics for Data Science",
-    description: "Linear algebra, probability, calculus and optimization foundations.",
+    title: "Design Thinking",
+    description:
+      "Structured problem framing and human-centered product iteration (NPTEL certified).",
   },
 ];
-
-/** Replace with real campus / academic photos in public/academics/ */
-export const academicGallery = DUMMY.campus.map((src, i) => ({
-  src,
-  alt: `Campus and academic life photo ${i + 1}`,
-}));

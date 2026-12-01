@@ -1,105 +1,147 @@
-import { RESUME_URL } from "./assets";
-import portraitAsset from "@/assets/portrait.jpg.asset.json";
+import { PROFILE_PHOTO_URL, RESUME_URL } from "./assets";
 
-/** Single source of truth for identity + external links. Replace values only. */
-export const profile = {
-  name: "Bharath Kumar S.",
-  shortName: "BK",
-  role: "AI & Data Science Student | Developer | AI/ML Enthusiast",
-  tagline: "AI & Data Science • Developer • Builder",
-  intro:
-    "I’m an Artificial Intelligence and Data Science student passionate about building intelligent, practical, and impactful solutions. I enjoy developing AI-powered applications, solving programming problems, exploring emerging technologies, and turning ideas into real-world products.",
-  location: "Coimbatore, India",
-  email: "bharathkumar@example.com", // dummy
-  photo: portraitAsset.url,
-  resumeUrl: RESUME_URL,
-  links: {
-    linkedin: "https://www.linkedin.com/in/your-linkedin-handle", // dummy
-    github: "https://github.com/your-github-handle", // dummy
-  },
-  highlights: [
-    { label: "Current CGPA", value: "9.43", note: "B.Tech AI & Data Science" },
-    { label: "Hackathons", value: "6+", note: "National & state level" },
-    { label: "AI / ML Projects", value: "10+", note: "Shipped end-to-end" },
-    { label: "Developer & Builder", value: "24/7", note: "Always prototyping" },
-  ],
+export type StatItem = {
+  id: string;
+  numericValue?: number;
+  suffix?: string;
+  displayValue: string;
+  label: string;
+  detail: string;
+  accent: "cyan" | "indigo" | "violet";
 };
 
+export type ExperienceItem = {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  productName: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  certificateUrl: string;
+};
+
+/** Single source of truth for verified identity, links and experience. */
+export const profile = {
+  name: "Bharath Kumar S",
+  monogram: "BK",
+  role: "AI & Data Science Student • Full Stack Developer",
+  tagline: "Building intelligent systems that solve real-world problems.",
+  educationSummary: "B.Tech — Artificial Intelligence and Data Science",
+  college: "Sri Eshwar College of Engineering",
+  academicDuration: "2025–2029",
+  cgpa: "9.34",
+  email: "bharathkumar.s2025aids@sece.ac.in",
+  mailto: "mailto:bharathkumar.s2025aids@sece.ac.in",
+  photo: PROFILE_PHOTO_URL,
+  resumeUrl: RESUME_URL,
+  links: {
+    linkedin: "https://www.linkedin.com/in/bharath-kumar-sakthivel-b839a0381",
+    github: "https://github.com/bharathkumar3251",
+  },
+};
+
+/** Strictly verified statistics — never repeated with fake metrics. */
+export const verifiedStats: StatItem[] = [
+  {
+    id: "cgpa",
+    numericValue: 9.34,
+    displayValue: "9.34",
+    label: "CGPA",
+    detail: "B.Tech AI & Data Science (II Sem)",
+    accent: "cyan",
+  },
+  {
+    id: "skillrack",
+    numericValue: 1000,
+    suffix: "+",
+    displayValue: "1000+",
+    label: "SkillRack Problems",
+    detail: "Algorithmic & language practice",
+    accent: "indigo",
+  },
+  {
+    id: "leetcode",
+    numericValue: 100,
+    suffix: "+",
+    displayValue: "100+",
+    label: "LeetCode Problems",
+    detail: "DSA & problem-solving",
+    accent: "violet",
+  },
+  {
+    id: "codechef",
+    numericValue: 30,
+    suffix: "+",
+    displayValue: "30+",
+    label: "CodeChef Problems",
+    detail: "Competitive coding practice",
+    accent: "cyan",
+  },
+  {
+    id: "creatathon",
+    displayValue: "Winner",
+    label: "Creatathon Hackathon",
+    detail: "Internal College Hackathon 1st Place",
+    accent: "indigo",
+  },
+  {
+    id: "finalists",
+    numericValue: 2,
+    displayValue: "2",
+    label: "Hackathon Finalist",
+    detail: "SquidHack’26 & SmartAithon’26",
+    accent: "violet",
+  },
+];
+
+export const internshipExperience: ExperienceItem[] = [
+  {
+    id: "swynex-2026",
+    role: "Full Stack Development Intern",
+    company: "SWYNEX Technologies",
+    period: "19/11/2026 – 19/12/2026",
+    productName: "NalamCamp",
+    summary:
+      "Built and deployed NalamCamp, a web application for checking medical camp posters and booking tokens, using JavaScript, Spring Boot, and MySQL.",
+    highlights: [
+      "Engineered the end-to-end web interface for browsing medical camp posters.",
+      "Implemented token booking workflows backed by Spring Boot REST services.",
+      "Modeled relational camp and token persistence using MySQL and deployed the application.",
+    ],
+    stack: ["JavaScript", "Spring Boot", "MySQL"],
+    certificateUrl:
+      "https://drive.google.com/file/d/1kQ6Mut6kkGQjMLrf0jfizKIQRYSqlmv-/view?usp=drivesdk",
+  },
+];
+
 export const githubProfile = {
-  username: "your-github-handle", // dummy
+  username: "bharathkumar3251",
   url: profile.links.github,
   summary:
-    "Open-source experiments, AI/ML prototypes and full-stack products. Most repositories start as hackathon builds and grow into complete case studies.",
-  stats: { repositories: 38, contributions: 1240, followers: 180, stars: 260 },
-  languages: [
-    { name: "Python", share: 38 },
-    { name: "TypeScript", share: 24 },
-    { name: "JavaScript", share: 16 },
-    { name: "Java", share: 12 },
-    { name: "C++", share: 10 },
-  ],
-  repositories: [
-    {
-      name: "smartport-ai",
-      description: "Port congestion forecasting and berth allocation engine.",
-      language: "Python",
-      stars: 84,
-      forks: 21,
-      url: "https://github.com/your-github-handle/smartport-ai",
-    },
-    {
-      name: "agrimate",
-      description: "Smart farming assistant with crop and disease intelligence.",
-      language: "Python",
-      stars: 62,
-      forks: 15,
-      url: "https://github.com/your-github-handle/agrimate",
-    },
-    {
-      name: "jobguard-ai",
-      description: "Fake job posting detection with explainable NLP scoring.",
-      language: "TypeScript",
-      stars: 47,
-      forks: 9,
-      url: "https://github.com/your-github-handle/jobguard-ai",
-    },
-    {
-      name: "agentflow-ai",
-      description: "Multi-agent business operating system with task routing.",
-      language: "TypeScript",
-      stars: 39,
-      forks: 7,
-      url: "https://github.com/your-github-handle/agentflow-ai",
-    },
-    {
-      name: "dsa-notebook",
-      description: "500+ solved DSA problems with patterns and notes.",
-      language: "C++",
-      stars: 120,
-      forks: 33,
-      url: "https://github.com/your-github-handle/dsa-notebook",
-    },
-    {
-      name: "script2scene",
-      description: "Turn screenplay text into storyboard scene visuals.",
-      language: "Python",
-      stars: 28,
-      forks: 5,
-      url: "https://github.com/your-github-handle/script2scene",
-    },
+    "Public GitHub profile for AI/ML builds, computer vision systems, full-stack web applications, and academic engineering work.",
+  focusAreas: [
+    "Computer Vision & Predictive Inspection (HydroVision AI)",
+    "Operational Analytics & Web Platforms (SmartPort AI)",
+    "Full Stack Java & JavaScript Engineering (Spring Boot, React.js)",
   ],
 };
 
 export const linkedinProfile = {
-  headline: "AI & Data Science Student | Developer | AI/ML Enthusiast",
+  headline: "B.Tech AI & Data Science Student | Full Stack Developer | Hackathon Winner",
   url: profile.links.linkedin,
-  about:
-    "I build AI-driven products end-to-end — from data pipelines and model training to polished interfaces. Currently pursuing B.Tech in Artificial Intelligence and Data Science, actively participating in hackathons and open to internship opportunities.",
+  summary:
+    "Pursuing B.Tech in Artificial Intelligence and Data Science at Sri Eshwar College of Engineering (2025–2029, 9.34 CGPA) with full-stack internship experience at SWYNEX Technologies.",
   focus: [
-    "Applied Machine Learning",
-    "Full-stack product engineering",
-    "Hackathons & rapid prototyping",
-    "Data storytelling",
+    "Artificial Intelligence & Computer Vision",
+    "Full Stack Web Development (React.js & Spring Boot)",
+    "Geospatial & 3D Data Visualization",
+    "Hackathons & Rapid Prototyping",
   ],
-  openTo: ["Internships", "Placement opportunities", "Hackathon teams", "Open-source collaboration"],
+  openTo: [
+    "AI / ML & Full Stack Internships",
+    "Hackathon Collaborations",
+    "Software Engineering Roles",
+  ],
 };

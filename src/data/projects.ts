@@ -1,472 +1,1331 @@
-import { DUMMY } from "./assets";
-
 export type ProjectCategory =
-  | "AI / ML"
-  | "Web Development"
-  | "Hackathon"
-  | "UI/UX"
-  | "Data Science"
-  | "Other";
+  | "Artificial Intelligence / Computer Vision / GIS"
+  | "AI / Operational Intelligence"
+  | "Full Stack Engineering"
+  | "AI / Placement Intelligence";
+
+export type ProjectVisualTheme =
+  "blueprint" | "maritime" | "clinical" | "placement" | "cadastral" | "agriculture";
+
+export type ProjectTier = "flagship" | "basic";
+
+export type ColorToken = {
+  name: string;
+  hex: string;
+  role: string;
+};
+
+export type PortalRole = {
+  id: string;
+  title: string;
+  badge: string;
+  summary: string;
+  capabilities: string[];
+  email?: string;
+  password?: string;
+  route?: string;
+};
+
+export type LocalSetupBlock = {
+  label: string;
+  commands: string[];
+  note?: string;
+};
 
 export type Project = {
+  index: string;
+  tier: ProjectTier;
   title: string;
   slug: string;
-  tagline: string;
-  description: string;
+  subtitle: string;
   category: ProjectCategory;
+  shortCategory: string;
+  visualTheme: ProjectVisualTheme;
   featured: boolean;
-  year: string;
-  /** Replace with /projects/project-01/cover.jpg */
-  coverImage: string;
-  screenshots: { src: string; caption: string }[];
+  contextTag: string;
+  description: string;
   overview: string;
   problem: string;
   solution: string;
-  features: { title: string; description: string }[];
+  features: string[];
   technologies: { group: string; items: string[] }[];
-  architectureImage: string;
-  contribution: string[];
-  challenges: string[];
-  outcome: string[];
-  githubUrl: string;
-  liveUrl: string;
-  docsUrl?: string;
+  allTech: string[];
+  architectureNodes: { layer: string; tech: string; role: string }[];
+  showcaseImage?: string;
+  workflowImage?: string;
+  architectureDiagram?: string;
+  directoryTree?: string;
+  evaluationHighlights?: { title: string; detail: string }[];
+  demoCredentialsNote?: string;
+  visualIdentity?: {
+    title: string;
+    subtitle: string;
+    tokens: ColorToken[];
+  };
+  portals?: PortalRole[];
+  operationalLoop?: string[];
+  umaiLoop?: string[];
+  algorithms?: { name: string; purpose: string }[];
+  surveyInputs?: { dataset: string; format: string }[];
+  comparisonRows?: { capability: string; existing: string; pixel2parcel: string }[];
+  impactAreas?: { area: string; impact: string }[];
+  researchReferences?: string[];
+  futureScope?: string[];
+  localSetup?: LocalSetupBlock[];
+  liveUrl?: string;
+  githubUrl?: string;
+  certificateUrl?: string;
 };
 
-export const projectCategories: (ProjectCategory | "All")[] = [
+export const projectCategories = [
   "All",
-  "AI / ML",
-  "Web Development",
-  "Hackathon",
-  "UI/UX",
-  "Data Science",
-  "Other",
-];
+  "Flagship",
+  "Basic Projects",
+  "AI & Computer Vision",
+  "Full Stack & Platforms",
+] as const;
 
-const CAPTIONS = ["Dashboard", "Home page", "Analytics", "Forms", "Mobile view", "Settings"];
-
-const shots = (offset = 0): { src: string; caption: string }[] => {
-  const screens = [...DUMMY.screens];
-  return CAPTIONS.map((caption, i) => ({
-    src: screens[(i + offset) % screens.length] ?? screens[0]!,
-    caption,
-  }));
-};
-
-const stack = (
-  frontend: string[],
-  backend: string[],
-  aiml: string[] = [],
-  database: string[] = [],
-  tools: string[] = ["Git", "GitHub", "Docker"],
-) =>
-  [
-    { group: "Frontend", items: frontend },
-    { group: "Backend", items: backend },
-    { group: "AI/ML", items: aiml },
-    { group: "Database", items: database },
-    { group: "Tools", items: tools },
-  ].filter((g) => g.items.length > 0);
+export type ProjectFilter = (typeof projectCategories)[number];
 
 export const projects: Project[] = [
   {
+    index: "01",
+    tier: "flagship",
+    title: "HydroVision AI",
+    slug: "hydrovision-ai",
+    subtitle: "AI-Assisted Dam Inspection & Predictive Maintenance Decision Support System",
+    category: "Artificial Intelligence / Computer Vision / GIS",
+    shortCategory: "AI / Computer Vision / GIS",
+    visualTheme: "blueprint",
+    featured: true,
+    contextTag: "Government Infrastructure Monitoring Platform",
+    description:
+      "Government-oriented infrastructure monitoring platform for large dams and hydroelectric projects using drone imagery, GPS data, AI defect detection, 3D Digital Twin, GIS visualization, risk engine, and ReportLab PDF reporting.",
+    overview:
+      "HydroVision AI is a government-oriented infrastructure monitoring platform for large dams and hydroelectric projects using drone imagery, GPS data, AI defect detection, 3D Digital Twin, GIS visualization, condition scoring, risk engine, predictive maintenance, and ReportLab PDF reporting.",
+    problem:
+      "Inspecting large dams and hydroelectric structures manually makes it difficult to validate drone imagery quality, localize structural defects across GPS coordinates, compare historical deterioration, and coordinate multi-role maintenance workflows.",
+    solution:
+      "Built a full end-to-end 14-stage operational platform combining YOLO11 defect detection, OpenCV measurement estimates, XGBoost deterioration trends, Three.js 3D Digital Twin rendering, Leaflet + PostGIS spatial mapping, RBAC portals, and automated ReportLab PDF reporting.",
+    features: [
+      "AI-based structural defect identification (YOLO11 & OpenCV)",
+      "Human-in-the-loop defect verification & editing",
+      "GPS & EXIF validation with PostGIS / Leaflet geographical mapping",
+      "Three.js 3D Digital Twin visualization",
+      "Historical inspection comparison & deterioration trends (XGBoost)",
+      "Condition scoring & multi-factor risk assessment engine",
+      "Predictive maintenance & work-order lifecycle management",
+      "Automated ReportLab PDF inspection report generation",
+    ],
+    technologies: [
+      {
+        group: "Frontend",
+        items: [
+          "React 18",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS",
+          "Leaflet",
+          "Three.js",
+          "Lucide Icons",
+          "Recharts",
+        ],
+      },
+      {
+        group: "Backend",
+        items: ["Python", "FastAPI", "SQLAlchemy", "Pydantic v2", "JWT Auth", "ReportLab (PDF)"],
+      },
+      {
+        group: "Database & Storage",
+        items: [
+          "PostgreSQL + PostGIS (Production)",
+          "SQLite (Development Fallback)",
+          "S3 / MinIO Object Storage",
+        ],
+      },
+      {
+        group: "AI & Computer Vision",
+        items: [
+          "YOLO11 (Defect Detection)",
+          "OpenCV (Measurement Estimates)",
+          "XGBoost (Deterioration Trend)",
+        ],
+      },
+    ],
+    allTech: [
+      "React 18",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "YOLO11",
+      "OpenCV",
+      "XGBoost",
+      "PostgreSQL",
+      "PostGIS",
+      "SQLite",
+      "Leaflet",
+      "Three.js",
+      "ReportLab",
+      "MinIO / S3",
+    ],
+    architectureNodes: [
+      {
+        layer: "AI & Vision Engine",
+        tech: "Python · YOLO11 · OpenCV · XGBoost",
+        role: "Detects structural cracks, corrosion, and seepage, estimates measurements, and models deterioration trends.",
+      },
+      {
+        layer: "Backend, Auth & Reporting",
+        tech: "FastAPI · SQLAlchemy · Pydantic v2 · JWT · ReportLab",
+        role: "Enforces 4-role RBAC portals, validates GPS/EXIF drone uploads, scores condition/risk, and exports PDF reports.",
+      },
+      {
+        layer: "Spatial Store & 3D Digital Twin",
+        tech: "PostGIS / SQLite · S3 / MinIO · Three.js · Leaflet",
+        role: "Stores drone imagery and spatial defect coordinates, rendering interactive 2D GIS maps and 3D dam digital twins.",
+      },
+    ],
+    showcaseImage: "/projects/hydrovision-ai/showcase.jpg",
+    workflowImage: "/projects/hydrovision-ai/workflow.jpg",
+    visualIdentity: {
+      title: "Government Visual Identity",
+      subtitle: "Built using official infrastructure monitoring standards",
+      tokens: [
+        { name: "Primary Navy", hex: "#12355B", role: "Primary authority header & navigation" },
+        { name: "Government Blue", hex: "#1F4E79", role: "Interactive controls & portal accents" },
+        { name: "Light Grey", hex: "#F4F6F8", role: "Structured dashboard canvas" },
+        { name: "Dark Text", hex: "#1F2933", role: "High-legibility technical typography" },
+        { name: "Safe Indicator", hex: "#2E7D32", role: "Compliant / nominal structural health" },
+        { name: "Warning Indicator", hex: "#C98A00", role: "Moderate anomaly / scheduled watch" },
+        {
+          name: "Critical Indicator",
+          hex: "#B3261E",
+          role: "High-risk defect / urgent work order",
+        },
+      ],
+    },
+    portals: [
+      {
+        id: "authority",
+        title: "Authority Portal",
+        badge: "ROLE // AUTHORITY",
+        summary:
+          "Multi-dam safety overview, compliance tracking, risk matrix summary, and alerts feed.",
+        capabilities: [
+          "Multi-dam safety overview",
+          "Compliance tracking",
+          "Risk matrix summary",
+          "Real-time alerts feed",
+        ],
+      },
+      {
+        id: "operator",
+        title: "Dam Operator Portal",
+        badge: "ROLE // DAM_OPERATOR",
+        summary:
+          "Assigned dam health monitoring, inspection schedule tracking, and defect overview.",
+        capabilities: [
+          "Assigned dam health monitoring",
+          "Inspection schedule management",
+          "Defect overview & status",
+        ],
+      },
+      {
+        id: "engineer",
+        title: "Inspection Engineer Portal",
+        badge: "ROLE // INSPECTION_ENGINEER",
+        summary:
+          "Drone dataset upload, quality validation, AI defect detection, human-in-the-loop verification, condition scoring, and PDF generation.",
+        capabilities: [
+          "Drone dataset upload & quality validation",
+          "AI defect detection & human-in-the-loop editing",
+          "Condition scoring & ReportLab PDF reports",
+          "Reinspection approval",
+        ],
+      },
+      {
+        id: "maintenance",
+        title: "Maintenance Manager Portal",
+        badge: "ROLE // MAINTENANCE_MANAGER",
+        summary:
+          "Risk-based work order creation, repair team assignment, progress tracking, repair evidence, and reinspection requests.",
+        capabilities: [
+          "Risk-based work order creation",
+          "Repair team assignment",
+          "Progress tracking & repair evidence",
+          "Reinspection requests",
+        ],
+      },
+    ],
+    operationalLoop: [
+      "DRONE CAPTURE",
+      "DATA UPLOAD",
+      "DATA VALIDATION",
+      "AI DETECTION",
+      "ENGINEER VERIFICATION",
+      "GEO-LOCATION",
+      "3D DIGITAL TWIN",
+      "HISTORICAL COMPARISON",
+      "CONDITION ASSESSMENT",
+      "RISK ASSESSMENT",
+      "PREDICTIVE ANALYSIS",
+      "MAINTENANCE",
+      "REINSPECTION",
+      "CLOSURE",
+    ],
+    localSetup: [
+      {
+        label: "Backend (FastAPI)",
+        commands: [
+          "cd backend",
+          "python -m venv venv",
+          ".\\venv\\Scripts\\activate",
+          "pip install -r requirements.txt",
+          "python -m app.main",
+        ],
+      },
+      {
+        label: "Frontend (Vite + React)",
+        commands: ["cd frontend", "npm install", "npm run dev"],
+        note: "Visit http://localhost:5173 in your browser.",
+      },
+    ],
+    liveUrl: "https://hydrovissonai.vercel.app/",
+  },
+  {
+    index: "02",
+    tier: "flagship",
     title: "SmartPort AI",
     slug: "smartport-ai",
-    tagline: "AI-powered port congestion management",
-    description:
-      "Forecasts vessel congestion and optimises berth allocation to cut waiting time at busy ports.",
-    category: "AI / ML",
+    subtitle: "AI Powered Port Congestion Prediction & Logistics Intelligence Platform",
+    category: "AI / Operational Intelligence",
+    shortCategory: "Smart Port OS / Logistics Intelligence",
+    visualTheme: "maritime",
     featured: true,
-    year: "2026",
-    coverImage: DUMMY.project[0],
-    screenshots: shots(0),
+    contextTag: "Enterprise Maritime Operating System · PSA Singapore",
+    description:
+      "Enterprise maritime logistics intelligence and smart port operating system orchestrating vessel arrival notices, AI document verification, customs clearance, berth assignments, yard cranes, warehouse intake, truck appointments, and intermodal delivery.",
     overview:
-      "SmartPort AI is a decision-support platform for port operations teams. It ingests vessel schedules, weather feeds and historical turnaround data, then predicts congestion windows and recommends berth assignments in real time.",
+      "SmartPort AI is an enterprise-grade maritime logistics intelligence and smart port operating system. Centered on major container hubs (featuring PSA Singapore and the Singapore Strait), it orchestrates end-to-end maritime workflows across 23 dashboards, 10 operational RBAC roles, a 21-stage shipment lifecycle, and over 30 RESTful endpoints backed by FastAPI and SQLite.",
     problem:
-      "Ports lose millions of dollars every year to unplanned vessel waiting time. Berth allocation is still largely manual, based on spreadsheets and experience, and cannot react to weather or schedule shifts fast enough.",
+      "Major container hubs coordinate vessel arrivals, customs risk checks, berth allocations, yard cranes, warehouse CFS intake, and truck gate appointments across disconnected teams—causing congestion blind spots and turnaround delays.",
     solution:
-      "A forecasting engine combining gradient boosting on historical turnaround data with a constraint-based allocation solver, wrapped in an operations dashboard that shows congestion risk hours before it happens.",
+      "Built a self-contained smart port operating system with a React 19 + TanStack Router frontend (Recharts + Mapbox GL Singapore Strait tracking) and a Python FastAPI + SQLAlchemy + SQLite WAL backend featuring PBKDF2-SHA256 JWT auth, AI verification, and 10 pre-seeded role portals.",
     features: [
-      { title: "Congestion forecasting", description: "72-hour rolling congestion probability per berth." },
-      { title: "Berth optimiser", description: "Constraint solver that reshuffles assignments in seconds." },
-      { title: "Live vessel map", description: "Geospatial view of inbound traffic with ETA drift alerts." },
-      { title: "Scenario planner", description: "What-if simulation for weather delays and priority cargo." },
-      { title: "Ops dashboard", description: "KPIs for turnaround time, utilisation and idle hours." },
-      { title: "Alerting", description: "Threshold-based notifications to operations channels." },
+      "Vessel arrival notices & 21-stage shipment lifecycle",
+      "AI-assisted maritime document verification & co-pilot",
+      "Customs risk scoring & cargo clearance workflows",
+      "PSA Singapore berth allocation (25 pre-seeded berths)",
+      "Yard stacking, reefer & hazardous container operations",
+      "Truck Appointment Scheduling (TAS) & E-Gate QR passes",
+      "Warehouse CFS intake & storage dwell-time monitoring",
+      "Mapbox GL Singapore Strait tracking & Recharts analytics",
     ],
-    technologies: stack(
-      ["React", "TypeScript", "Tailwind CSS"],
-      ["FastAPI", "Python"],
-      ["XGBoost", "Pandas", "Scikit-learn"],
-      ["PostgreSQL"],
-    ),
-    architectureImage: DUMMY.architecture,
-    contribution: [
-      "Designed and trained the congestion forecasting model and its feature pipeline.",
-      "Built the FastAPI service layer and the schedule ingestion jobs.",
-      "Implemented the operations dashboard including the live map and scenario planner.",
+    technologies: [
+      {
+        group: "Frontend (React 19 + TS)",
+        items: [
+          "React 19",
+          "TypeScript",
+          "TanStack Start",
+          "TanStack Router",
+          "TanStack React Query v5",
+          "Tailwind CSS v4",
+          "Radix UI",
+          "Recharts",
+          "Mapbox GL",
+        ],
+      },
+      {
+        group: "Backend (FastAPI)",
+        items: [
+          "Python",
+          "FastAPI 0.115+",
+          "SQLAlchemy 2.0+",
+          "Pydantic v2",
+          "PBKDF2-SHA256",
+          "JWT Auth",
+          "30+ REST Endpoints",
+          "Swagger UI",
+        ],
+      },
+      {
+        group: "Database & Storage",
+        items: ["SQLite 3 (WAL + FK)", "backend/data/smartport.db", "Local Document Storage"],
+      },
+      {
+        group: "AI & Maritime Telemetry",
+        items: [
+          "ML Verification & Co-Pilot",
+          "SHAP Feature Registry",
+          "Singapore AIS / Weather / Throughput",
+          "Tamper-Evident Audit Logs",
+        ],
+      },
     ],
-    challenges: [
-      "Historical data was sparse and inconsistent across terminals, requiring heavy cleaning and imputation.",
-      "The allocation solver had to return results in under two seconds to be usable in live operations.",
+    allTech: [
+      "React 19",
+      "TypeScript",
+      "TanStack Router",
+      "TanStack Query v5",
+      "Python",
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "Pydantic v2",
+      "SQLite (WAL)",
+      "JWT Auth",
+      "Mapbox GL",
+      "Recharts",
+      "REST APIs",
     ],
-    outcome: [
-      "Reduced simulated average waiting time by 27% against the baseline schedule.",
-      "Selected as a finalist project in an inter-college innovation showcase.",
+    architectureNodes: [
+      {
+        layer: "SmartPort AI Frontend",
+        tech: "React 19 · TanStack Router · Query v5 · Mapbox GL · Recharts",
+        role: "23 file-based routes across 10 operational roles with real-time polling, optimistic updates, and Singapore Strait tracking.",
+      },
+      {
+        layer: "Python FastAPI Backend",
+        tech: "FastAPI 0.115+ · SQLAlchemy 2.0+ · Pydantic v2 · JWT Auth",
+        role: "Exposes 30+ async REST endpoints for submissions, containers, berths, AI verification, audit trails, and Singapore maritime feeds.",
+      },
+      {
+        layer: "SQLite Database Engine",
+        tech: "SQLite 3 (WAL + Foreign Keys) · backend/data/smartport.db",
+        role: "Self-contained native storage pre-seeded with 10 role accounts, 25 PSA Singapore berths, and container vessel manifests.",
+      },
     ],
-    githubUrl: "https://github.com/your-github-handle/smartport-ai",
-    liveUrl: "https://smartport-ai.example.com",
-    docsUrl: "https://example.com/docs/smartport-ai",
+    showcaseImage: "/projects/smartport-ai/showcase.jpg",
+    architectureDiagram: `                              +------------------------------------+
+                              |       SmartPort AI Frontend        |
+                              |   (React 19 / TanStack Router)     |
+                              +-----------------+------------------+
+                                                |
+                                                | REST APIs / JWT Auth
+                                                v
+                              +------------------------------------+
+                              |      Python FastAPI Backend        |
+                              |    (FastAPI / SQLAlchemy ORM)      |
+                              +-----------------+------------------+
+                                                |
+                                                | Native Storage & Queries
+                                                v
+                              +------------------------------------+
+                              |     SQLite Database Engine         |
+                              |    (backend/data/smartport.db)     |
+                              +------------------------------------+`,
+    directoryTree: `SMART/
+├── backend/                       # Python FastAPI Backend
+│   ├── app/
+│   │   ├── config.py              # Configuration & environment settings
+│   │   ├── database.py            # SQLite connection, sessionmaker, and Base
+│   │   ├── models.py              # SQLAlchemy database models
+│   │   ├── schemas.py             # Pydantic request and response schemas
+│   │   ├── auth_utils.py          # Password hashing and JWT generation
+│   │   ├── seed.py                # Database population (berths, users, shipments)
+│   │   ├── main.py                # FastAPI application entrypoint & middleware
+│   │   └── routers/               # auth, users, submissions, containers, berths,
+│   │                              # documents, workflow, notifications, audit,
+│   │                              # analytics, ai, public, db_shim
+│   ├── data/smartport.db          # SQLite database file
+│   ├── uploads/                   # Uploaded maritime documents
+│   ├── requirements.txt
+│   └── run_backend.py
+├── database/smartport.db          # Standalone SQLite database file
+├── frontend/                      # React 19 + TanStack Router app
+│   └── src/
+│       ├── components/            # UI, layout, charts, workflow boards
+│       ├── hooks/                 # useOps, useAuth, useWorkflow
+│       ├── integrations/          # SQLite + FastAPI isomorphic client adapter
+│       ├── lib/                   # Roles, state machine, metrics, audit logger
+│       ├── routes/                # 23 file-based routes for all 10 roles
+│       └── styles.css             # Tailwind v4 OKLCH dark-navy tokens
+├── run_project.bat                # 1-Click Windows launcher
+├── run_project.ps1                # PowerShell launcher
+├── run_backend.bat
+└── run_frontend.bat`,
+    portals: [
+      {
+        id: "super-admin",
+        title: "Super Admin",
+        badge: "ROLE 01 // GOVERNANCE",
+        email: "admin@smartport.ai",
+        password: "Admin@123",
+        route: "/app/admin",
+        summary: 'Full Governance & "View As" Mode across all 10 maritime portals and audit logs.',
+        capabilities: [
+          'Full system governance & "View As" role switching',
+          "User management & role approvals",
+          "Tamper-evident audit trail oversight",
+        ],
+      },
+      {
+        id: "port-authority",
+        title: "Port Authority",
+        badge: "ROLE 02 // VESSEL & BERTH",
+        email: "port.authority@smartport.ai",
+        password: "Admin@123 (or Port@123)",
+        route: "/app/port-authority",
+        summary: "Vessel queue management and PSA Singapore berth allocation control.",
+        capabilities: [
+          "Vessel Queue & Arrival Notices",
+          "25 PSA Singapore Berth Assignments",
+          "Singapore Strait AIS & Weather Feeds",
+        ],
+      },
+      {
+        id: "terminal-operator",
+        title: "Terminal Operator",
+        badge: "ROLE 03 // YARD & CRANES",
+        email: "terminal.operator@smartport.ai",
+        password: "Admin@123 (or Terminal@123)",
+        route: "/app/terminal",
+        summary: "Quay crane operations, yard stacking, reefer, and hazardous container handling.",
+        capabilities: [
+          "Quay crane operations & yard utilization",
+          "Container stacking, reefer & hazmat tracking",
+          "Terminal turnaround coordination",
+        ],
+      },
+      {
+        id: "shipping-company",
+        title: "Shipping Company",
+        badge: "ROLE 04 // CARRIER",
+        email: "shipping.company@smartport.ai",
+        password: "Admin@123 (or Ship@123)",
+        route: "/app/shipping",
+        summary: "Voyage manifests, vessel ETAs, and maritime document filings.",
+        capabilities: [
+          "Voyages & vessel ETA updates",
+          "21-stage shipment submissions",
+          "Maritime document uploads & tracking",
+        ],
+      },
+      {
+        id: "customs-officer",
+        title: "Customs Officer",
+        badge: "ROLE 05 // COMPLIANCE",
+        email: "customs.officer@smartport.ai",
+        password: "Admin@123 (or Customs@123)",
+        route: "/app/customs",
+        summary: "Cargo risk scoring, AI-assisted document inspection, and customs clearances.",
+        capabilities: [
+          "Risk scoring & cargo inspections",
+          "AI-verified document review",
+          "Customs release & compliance sign-off",
+        ],
+      },
+      {
+        id: "warehouse-manager",
+        title: "Warehouse Manager",
+        badge: "ROLE 06 // CFS & STORAGE",
+        email: "warehouse.manager@smartport.ai",
+        password: "Admin@123 (or Warehouse@123)",
+        route: "/app/warehouse",
+        summary: "Container Freight Station (CFS) intake and storage dwell-time tracking.",
+        capabilities: [
+          "CFS intake scheduling",
+          "Storage dwell-time monitoring",
+          "Inventory release readiness",
+        ],
+      },
+      {
+        id: "truck-operator",
+        title: "Truck Operator",
+        badge: "ROLE 07 // GATE & TAS",
+        email: "truck.operator@smartport.ai",
+        password: "Admin@123 (or Truck@123)",
+        route: "/app/truck",
+        summary: "Truck Appointment Scheduling (TAS) and digital E-Gate QR passes.",
+        capabilities: [
+          "Gate slot booking (TAS)",
+          "E-Gate QR pass generation",
+          "Pickup & dispatch verification",
+        ],
+      },
+      {
+        id: "logistics-manager",
+        title: "Logistics Manager",
+        badge: "ROLE 08 // INTERMODAL",
+        email: "logistics.manager@smartport.ai",
+        password: "Admin@123 (or Logistics@123)",
+        route: "/app/logistics",
+        summary: "Multimodal control tower and end-to-end SLA tracking.",
+        capabilities: [
+          "Multimodal control tower",
+          "Intermodal delivery orchestration",
+          "SLA milestone monitoring",
+        ],
+      },
+      {
+        id: "ai-admin",
+        title: "AI Administrator",
+        badge: "ROLE 09 // MLOPS",
+        email: "ai.admin@smartport.ai",
+        password: "Admin@123 (or Ai@123)",
+        route: "/app/ai",
+        summary: "Model registry, SHAP feature explanations, and prediction drift monitoring.",
+        capabilities: [
+          "Model registry & AI verification",
+          "SHAP feature interpretability",
+          "Model drift & inference telemetry",
+        ],
+      },
+      {
+        id: "data-analyst",
+        title: "Data Analyst",
+        badge: "ROLE 10 // ANALYTICS",
+        email: "data.analyst@smartport.ai",
+        password: "Admin@123 (or Analyst@123)",
+        route: "/app/analytics",
+        summary: "Macro container throughput, congestion trends, and vessel turnaround stats.",
+        capabilities: [
+          "Macro throughput & KPI breakdowns",
+          "Turnaround & dwell-time distributions",
+          "Recharts operational reporting",
+        ],
+      },
+    ],
+    demoCredentialsNote:
+      "All 10 pre-seeded role accounts can be accessed using the universal demonstration password Admin@123.",
+    evaluationHighlights: [
+      {
+        title: "Native SQLite Database",
+        detail:
+          "Pure SQLite 3 storage with WAL and foreign keys—no external database server required.",
+      },
+      {
+        title: "FastAPI Backend (30+ Endpoints)",
+        detail:
+          "Fully asynchronous Python API typed with Pydantic v2 schemas and interactive Swagger UI at /docs.",
+      },
+      {
+        title: "Offline & Self-Contained",
+        detail:
+          "Zero external Supabase dependency; runs completely locally with isomorphic client integration.",
+      },
+      {
+        title: "23 Dashboards & 21-Stage Lifecycle",
+        detail:
+          "Preserved 21-stage shipment state machine, container tracking, and 10 RBAC role portals.",
+      },
+      {
+        title: "Pre-Seeded Singapore Datasets",
+        detail:
+          "Includes active container vessels (Ever Given, CMA CGM Antoine, Maersk Mc-Kinney Moller, MSC Gulsun) and 25 PSA Singapore berths.",
+      },
+    ],
+    localSetup: [
+      {
+        label: "Option A — 1-Click Quick Launch (Windows)",
+        commands: ["run_project.bat", "# Or in PowerShell:", ".\\run_project.ps1"],
+        note: "Launches FastAPI Backend at http://localhost:8000 (Swagger at /docs) and Frontend at http://localhost:3000.",
+      },
+      {
+        label: "Option B — Manual Backend & Frontend",
+        commands: [
+          "# Terminal 1 (FastAPI Backend)",
+          "cd backend",
+          "pip install -r requirements.txt",
+          "python run_backend.py",
+          "",
+          "# Terminal 2 (Frontend)",
+          "cd frontend",
+          "npm install",
+          "npm run dev",
+        ],
+      },
+    ],
   },
   {
-    title: "AGRIMATE",
+    index: "03",
+    tier: "flagship",
+    title: "NalamCamp",
+    slug: "nalamcamp",
+    subtitle: "Tamil Nadu Approved Medical Camp Directory, Poster OCR & Token Booking",
+    category: "Full Stack Engineering",
+    shortCategory: "Internship Production Build",
+    visualTheme: "clinical",
+    featured: true,
+    contextTag: "SWYNEX Technologies Internship · Live on Vercel + Render",
+    description:
+      "Helps residents in Tamil Nadu find approved medical camps, verify forwarded English/Tamil posters with Tesseract OCR, check counter hours and fees, and reserve service-wise tokens with row-locked MySQL concurrency.",
+    overview:
+      "NalamCamp helps residents in Tamil Nadu find approved medical camps, check the details on a forwarded poster, and reserve a token for a specific service counter. Before travelling, residents can check when their counter closes, whether walk-ins are allowed, what the visit costs, and what they need to bring.",
+    problem:
+      "Residents receiving forwarded medical camp posters lack a trusted way to verify camp details against approved records, check service-counter rules before travelling, or reserve tokens without double-booking races.",
+    solution:
+      "Built and deployed a Java 17 + Spring Boot + MySQL platform with organizer/reviewer approval workflows, bilingual English/Tamil Tesseract OCR poster verification, row-level MySQL counter locking, idempotent booking retries, and staff attendance check-in.",
+    features: [
+      "Organizer camp & service-counter creation (eye, dental, general)",
+      "Reviewer approval workflow before public directory listing",
+      "Area, date & service search with counter hours, fees & instructions",
+      "English & Tamil poster check via Tesseract OCR (eng + tam)",
+      "Discrepancy flagging & manual review fallback (Unable to confirm)",
+      "Last-token MySQL row locking preventing double-booking races",
+      "Idempotent frontend request keys for safe booking retries",
+      "Cancellation capacity release & duplicate check-in detection",
+    ],
+    technologies: [
+      { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "Vercel API Routing"] },
+      {
+        group: "Backend & Staff Auth",
+        items: [
+          "Java 17",
+          "Spring Boot",
+          "Spring MVC",
+          "Session Login",
+          "Role Checks",
+          "Encoded Passwords",
+        ],
+      },
+      { group: "Database & ORM", items: ["MySQL", "Spring Data JPA", "Hibernate"] },
+      {
+        group: "OCR, Testing & Deploy",
+        items: [
+          "Tesseract OCR (eng + tam)",
+          "Maven Wrapper",
+          "Spring Boot Integration Tests",
+          "Docker",
+          "Render",
+          "Vercel",
+        ],
+      },
+    ],
+    allTech: [
+      "Java 17",
+      "Spring Boot",
+      "Spring MVC",
+      "MySQL",
+      "Spring Data JPA",
+      "Hibernate",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Tesseract OCR",
+      "Docker",
+      "Render",
+      "Vercel",
+    ],
+    architectureNodes: [
+      {
+        layer: "Frontend & Poster Check",
+        tech: "HTML · CSS · JavaScript · Vercel (/api/* Proxy)",
+        role: "Serves camp search, counter selection, My Token retrieval, idempotent booking retries, and editable OCR poster checks.",
+      },
+      {
+        layer: "Spring Boot API & Concurrency",
+        tech: "Java 17 · Spring Boot · Spring MVC · Tesseract OCR",
+        role: "Handles approval workflows, bilingual eng/tam poster matching, MySQL row-level locking on final tokens, and attendance.",
+      },
+      {
+        layer: "MySQL Persistence & Tests",
+        tech: "MySQL · Spring Data JPA · Hibernate · Docker · Render",
+        role: "Persists camps, counters, bookings, and staff roles; verified via integration tests covering races, retries, and OCR edge cases.",
+      },
+    ],
+    showcaseImage: "/projects/nalamcamp/showcase.jpg",
+    workflowImage: "/projects/nalamcamp/workflow.png",
+    operationalLoop: [
+      "ORGANIZER SUBMITS CAMP",
+      "REVIEWER APPROVAL",
+      "PUBLIC DIRECTORY",
+      "OCR POSTER CHECK",
+      "COUNTER SELECTION",
+      "ROW-LOCKED TOKEN",
+      "MY TOKEN & CHECK-IN",
+    ],
+    directoryTree: `Nalamcamp/
+├── src/
+│   ├── main/
+│   │   ├── resources/static/              # Frontend HTML, CSS, JS & Vercel API routing
+│   │   └── java/in/nalamcamp/Nalamcamp/
+│   │       ├── controller/                # Camps, counters, bookings, poster checks, staff, attendance
+│   │       ├── service/                   # Approval workflow, locking, OCR matching, check-in logic
+│   │       ├── repository/                # Spring Data JPA database queries & persistence
+│   │       └── dto/                       # API request and response models
+│   └── test/                              # Integration tests (races, retries, OCR, cancellations)
+├── Dockerfile                             # Backend container build (Render deployment)
+└── pom.xml                                # Maven dependencies & build configuration`,
+    evaluationHighlights: [
+      {
+        title: "Last-Token Row Locking",
+        detail:
+          "Locks the selected counter row in MySQL during booking creation so two simultaneous requests cannot claim the final token.",
+      },
+      {
+        title: "Idempotent Booking Retries",
+        detail:
+          "Preserves the frontend request key so retrying after a dropped response retrieves the existing reservation instead of double-booking.",
+      },
+      {
+        title: "Bilingual Poster Verification",
+        detail:
+          "Extracts English or Tamil poster text via Tesseract OCR, lets residents correct reading errors, flags mismatches, and routes unclear cases to manual review.",
+      },
+      {
+        title: "Cancellation & Attendance Integrity",
+        detail:
+          "Cancelling an online reservation releases capacity back to the counter; duplicate staff check-ins are flagged with the original check-in timestamp.",
+      },
+      {
+        title: "Integration Test Coverage (mvnw verify)",
+        detail:
+          "Suite tests competing last-token requests, booking retries, cancellations, duplicate check-ins, poster discrepancies, and ambiguous matches.",
+      },
+    ],
+    localSetup: [
+      {
+        label: "1. Clone & Create MySQL Database",
+        commands: [
+          "git clone https://github.com/bharathkumar3251/SWYNEX-Complete-Deployed-Application.git",
+          "cd .\\SWYNEX-Complete-Deployed-Application\\Nalamcamp",
+          "",
+          "# In MySQL Workbench / CLI:",
+          "CREATE DATABASE IF NOT EXISTS nalamcamp CHARACTER SET utf8mb4;",
+        ],
+      },
+      {
+        label: "2. Configure PowerShell Env & Run (Java 17 + Tesseract)",
+        commands: [
+          '$env:SPRING_DATASOURCE_URL = "jdbc:mysql://127.0.0.1:3306/nalamcamp"',
+          '$env:SPRING_DATASOURCE_USERNAME = "<your-mysql-username>"',
+          '$env:SPRING_DATASOURCE_PASSWORD = "<your-mysql-password>"',
+          '$env:TESSERACT_PATH = "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"',
+          ".\\mvnw.cmd spring-boot:run",
+          "",
+          "# Run integration tests (against a dedicated test DB):",
+          ".\\mvnw.cmd verify",
+        ],
+        note: "Serves frontend and API together at http://localhost:8080/ locally.",
+      },
+    ],
+    liveUrl: "https://nalamcamp-intern.vercel.app/",
+    githubUrl: "https://github.com/bharathkumar3251/SWYNEX-Complete-Deployed-Application",
+    certificateUrl:
+      "https://drive.google.com/file/d/1kQ6Mut6kkGQjMLrf0jfizKIQRYSqlmv-/view?usp=drivesdk",
+  },
+  {
+    index: "01",
+    tier: "basic",
+    title: "HireReadyAI",
+    slug: "hireready-ai",
+    subtitle: "AI-Powered Placement Intelligence Platform",
+    category: "AI / Placement Intelligence",
+    shortCategory: "Basic Project · AI Placement Platform",
+    visualTheme: "placement",
+    featured: false,
+    contextTag: "Student Readiness & Recruiter Evaluation",
+    description:
+      "An AI-powered recruitment and placement preparation platform that bridges the gap between students and recruiters through intelligent assessments, personalized career guidance and automated candidate evaluation.",
+    overview:
+      "An AI-powered recruitment and placement preparation platform that bridges the gap between students and recruiters through intelligent assessments, personalized career guidance and automated candidate evaluation.",
+    problem:
+      "Students struggle to benchmark resume ATS quality, practice multi-round interviews, and track placement readiness in one place, while recruiters spend heavy manual effort screening and shortlisting candidates.",
+    solution:
+      "Built a dual-portal placement intelligence platform powered by Google Gemini AI, Supabase, and PostgreSQL—combining AI resume ATS analysis, mock interviews, coding/aptitude assessments, and automated candidate matching.",
+    features: [
+      "AI resume analysis, optimization and ATS scoring",
+      "Personalized multi-round mock interviews",
+      "Coding challenges and aptitude assessments",
+      "Placement readiness scoring and career analytics",
+      "Job and internship portal",
+      "AI-assisted candidate matching and shortlisting",
+      "Dedicated student and recruiter dashboards",
+    ],
+    technologies: [
+      { group: "Frontend", items: ["React.js", "TypeScript", "Tailwind CSS", "Vite"] },
+      { group: "AI & Intelligence", items: ["Google Gemini AI", "REST APIs"] },
+      { group: "Backend & Data", items: ["Supabase", "PostgreSQL"] },
+      { group: "Deployment", items: ["Vercel"] },
+    ],
+    allTech: [
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "Supabase",
+      "PostgreSQL",
+      "Google Gemini AI",
+      "REST APIs",
+      "Vercel",
+    ],
+    architectureNodes: [
+      {
+        layer: "Student & Recruiter UI",
+        tech: "React.js · TypeScript · Tailwind CSS · Vite",
+        role: "Dedicated dual dashboards for resume uploads, mock interviews, assessments, job postings, and candidate shortlisting.",
+      },
+      {
+        layer: "AI Intelligence Layer",
+        tech: "Google Gemini AI · REST APIs",
+        role: "Drives ATS resume scoring, interview simulation, personalized career feedback, and candidate-to-role matching.",
+      },
+      {
+        layer: "Data & Auth Layer",
+        tech: "Supabase · PostgreSQL · Vercel",
+        role: "Handles authentication, resume file storage, real-time APIs, and structured storage for assessments, jobs, and results.",
+      },
+    ],
+    showcaseImage: "/projects/hirereadyai/showcase.jpg",
+    workflowImage: "/projects/hirereadyai/workflow.jpg",
+    portals: [
+      {
+        id: "student",
+        title: "Student Workflow",
+        badge: "PORTAL // STUDENT",
+        summary:
+          "Prepare, practice, improve, and get hired through guided AI assessments and placement readiness analytics.",
+        capabilities: [
+          "Upload Resume & Get ATS Analysis",
+          "Take AI-Powered Multi-Round Mock Interviews",
+          "Practice Coding Challenges & Aptitude Assessments",
+          "View Placement Readiness Score & Apply to Jobs",
+        ],
+      },
+      {
+        id: "recruiter",
+        title: "Recruiter Workflow",
+        badge: "PORTAL // RECRUITER",
+        summary:
+          "Find, evaluate, shortlist, and hire matching student talent with AI-scored resumes and assessment analytics.",
+        capabilities: [
+          "Post Jobs & Internship Opportunities",
+          "Get AI-Matched Candidate Profiles",
+          "Evaluate Resumes, ATS Scores & Assessment Results",
+          "Shortlist Applicants & Track Hiring Progress",
+        ],
+      },
+    ],
+    operationalLoop: [
+      "RESUME & ATS CHECK",
+      "MOCK INTERVIEWS",
+      "CODING & APTITUDE",
+      "READINESS ANALYTICS",
+      "JOB & INTERNSHIP PORTAL",
+      "AI CANDIDATE MATCHING",
+      "SHORTLIST & HIRE",
+    ],
+    liveUrl: "https://hire-ready-ai-nu.vercel.app/",
+    githubUrl: "https://github.com/bharathkumar3251/HireReadyAi",
+  },
+  {
+    index: "02",
+    tier: "basic",
+    title: "P2P – Pixel2Parcel",
+    slug: "pixel2parcel",
+    subtitle: "From Pixels to Verified Urban Parcels",
+    category: "Artificial Intelligence / Computer Vision / GIS",
+    shortCategory: "Basic Project · Government Urban GIS",
+    visualTheme: "cadastral",
+    featured: false,
+    contextTag: "Department of Land Resources (DoLR) · Govt of India Concept",
+    description:
+      "An AI-powered Government GIS platform for automated urban cadastral mapping, topology validation, intelligent verification (UMAI), and digital land record management.",
+    overview:
+      "Pixel2Parcel (P2P) is a production-grade Government GIS Platform designed for the Department of Land Resources (DoLR), Ministry of Rural Development, Government of India. It automates urban cadastral parcel mapping from drone imagery, orthophotos, DSM/DTM, and GIS datasets—generating GIS-ready polygons, validating topology, scoring explainable confidence and risk via UMAI, supporting GNSS/CORS field verification, and separating Government and Citizen portals.",
+    problem:
+      "Urban cadastral mapping is highly manual, time-consuming, and requires extensive field verification. Surveyors need a way to automate parcel boundary extraction while focusing field visits strictly on uncertain parcels.",
+    solution:
+      "Built around five core innovations—AI-Based Cadastral Mapping, GIS-Ready Parcel Generation, UMAI Intelligent Verification (MAP → DETECT → VALIDATE → RISK → VERIFY → LEARN), Explainable Topology & Risk Validation, and Verified Cadastral Management with separate Government and Citizen portals.",
+    features: [
+      "AI-powered parcel boundary extraction (U-Net++ & YOLO)",
+      "GIS-ready parcel generation (GeoJSON, Shapefile, KML, PostGIS)",
+      "Automated topology validation (overlaps, gaps, invalid polygons)",
+      "Explainable confidence & risk engine (UMAI)",
+      "GNSS/CORS-assisted priority field verification",
+      "Interactive OpenLayers Government WebGIS geometry editor",
+      "CesiumJS & Resium 3D urban terrain & parcel visualization",
+      "Digital Land Record PDF generation & independent Citizen Portal",
+    ],
+    technologies: [
+      {
+        group: "Frontend & 3D GIS",
+        items: [
+          "React 18",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS",
+          "Zustand",
+          "OpenLayers",
+          "CesiumJS",
+          "Resium",
+        ],
+      },
+      {
+        group: "Backend & Geospatial",
+        items: [
+          "FastAPI",
+          "Python",
+          "SQLAlchemy",
+          "Pydantic",
+          "Rasterio",
+          "GDAL",
+          "GeoPandas",
+          "Shapely",
+          "PyProj",
+        ],
+      },
+      { group: "AI & Computer Vision", items: ["PyTorch", "U-Net++", "YOLO", "OpenCV"] },
+      {
+        group: "Database & Survey Formats",
+        items: [
+          "PostgreSQL",
+          "PostGIS",
+          "GeoTIFF",
+          "GeoJSON",
+          "Shapefile",
+          "KML / KMZ",
+          "WMS / WMTS",
+        ],
+      },
+    ],
+    allTech: [
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zustand",
+      "OpenLayers",
+      "CesiumJS",
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "U-Net++",
+      "YOLO",
+      "OpenCV",
+      "PostGIS",
+      "GDAL",
+      "GeoPandas",
+    ],
+    architectureNodes: [
+      {
+        layer: "Government WebGIS & Citizen UI",
+        tech: "React 18 · TypeScript · Zustand · OpenLayers · CesiumJS",
+        role: "Provides the 16-module Survey/GIS Officer workspace with geometry editing and 3D terrain view, plus an isolated Citizen Portal.",
+      },
+      {
+        layer: "AI & Geospatial Processing Pipeline",
+        tech: "FastAPI · PyTorch · U-Net++ · YOLO · Rasterio · GDAL · Shapely",
+        role: "Validates CRS/raster inputs, extracts buildings/roads/parcels, vectorizes polygons, runs topology checks, and scores UMAI risk.",
+      },
+      {
+        layer: "Cadastral Spatial Store",
+        tech: "PostgreSQL · PostGIS · GNSS/CORS · Digital Land Record PDF",
+        role: "Stores verified parcel geometries, GNSS/CORS observations, audit history, and citizen complaints.",
+      },
+    ],
+    showcaseImage: "/projects/pixel2parcel/showcase.jpg",
+    umaiLoop: ["MAP", "DETECT", "VALIDATE", "RISK", "VERIFY", "LEARN"],
+    operationalLoop: [
+      "SURVEY UPLOAD",
+      "INPUT VALIDATION",
+      "RASTER PREPROCESS",
+      "U-NET++ + YOLO",
+      "PARCEL EXTRACTION",
+      "GIS POLYGON GEN",
+      "TOPOLOGY CHECK",
+      "CONFIDENCE & RISK",
+      "GNSS/CORS VERIFY",
+      "GEOMETRY APPROVAL",
+      "VERIFIED CADASTRAL MAP",
+    ],
+    portals: [
+      {
+        id: "government",
+        title: "Government Portal (16 Modules)",
+        badge: "PORTAL // SURVEY & REVENUE OFFICERS",
+        summary:
+          "Designed for Survey Officers, GIS Analysts, and Revenue Inspectors with full AI extraction, topology checks, UMAI risk scoring, WebGIS editing, GNSS verification, and 3D visualization.",
+        capabilities: [
+          "Survey Workspace, Input Validation & AI Feature/Parcel Extraction",
+          "GIS Polygon Generation & Automated Topology Validation",
+          "Confidence Engine, Explainable Risk Engine & GNSS/CORS Verification",
+          "OpenLayers Geometry Editor, CesiumJS 3D View, GIS Export & Complaints",
+        ],
+      },
+      {
+        id: "citizen",
+        title: "Citizen Portal (Isolated Public View)",
+        badge: "PORTAL // PUBLIC ACCESS",
+        summary:
+          "Completely independent public interface for searching verified parcels, viewing land-use records, downloading land record cards, and tracking complaints—isolated from internal AI/GIS/GNSS modules.",
+        capabilities: [
+          "Search Parcels & View Verified Parcel Boundaries",
+          "View Land-Use Information & Download Verified Land Record Cards",
+          "Raise Cadastral Complaints & Track Complaint Status",
+          "Strictly Isolated from Government WebGIS, Risk, GNSS & Editing Tools",
+        ],
+      },
+    ],
+    surveyInputs: [
+      { dataset: "Drone RGB Imagery", format: "TIFF, JPG, PNG" },
+      { dataset: "Orthophoto (ORI)", format: "GeoTIFF" },
+      { dataset: "Digital Surface Model (DSM)", format: "GeoTIFF" },
+      { dataset: "Digital Terrain Model (DTM)", format: "GeoTIFF" },
+      { dataset: "Existing Parcel Layer", format: "GeoJSON, Shapefile, KML, KMZ" },
+      { dataset: "GNSS/CORS Survey Data", format: "CSV, GeoJSON" },
+    ],
+    algorithms: [
+      { name: "U-Net++", purpose: "Semantic segmentation for parcel boundary extraction" },
+      { name: "YOLO", purpose: "Building and road object detection" },
+      { name: "Contour Detection", purpose: "Boundary extraction from segmentation masks" },
+      { name: "Morphological Operations", purpose: "Noise removal and mask refinement" },
+      { name: "Connected Component Analysis", purpose: "Separate individual parcel regions" },
+      { name: "Raster-to-Vector Conversion", purpose: "Convert raster masks into GIS polygons" },
+      {
+        name: "Topology Validation",
+        purpose: "Detect overlaps, gaps, invalid polygons, and conflicts",
+      },
+    ],
+    comparisonRows: [
+      {
+        capability: "AI Parcel Extraction",
+        existing: "Partial",
+        pixel2parcel: "Automated (U-Net++ & YOLO)",
+      },
+      {
+        capability: "GIS-Ready Parcel Generation",
+        existing: "Partial",
+        pixel2parcel: "Full (GeoJSON, Shapefile, KML, PostGIS)",
+      },
+      {
+        capability: "Automated Topology Validation",
+        existing: "Limited",
+        pixel2parcel: "Built-in Overlaps, Gaps & Conflict Checks",
+      },
+      {
+        capability: "Confidence-Based Verification",
+        existing: "Not Supported",
+        pixel2parcel: "UMAI Confidence Scoring",
+      },
+      {
+        capability: "Explainable Risk Engine",
+        existing: "Not Supported",
+        pixel2parcel: "Explainable Verification Reasons",
+      },
+      {
+        capability: "GNSS Priority Verification",
+        existing: "Manual",
+        pixel2parcel: "Risk-Prioritized GNSS/CORS",
+      },
+      {
+        capability: "Editable Government WebGIS",
+        existing: "Limited",
+        pixel2parcel: "OpenLayers + CesiumJS 3D",
+      },
+      {
+        capability: "Separate Citizen Portal",
+        existing: "Limited",
+        pixel2parcel: "Isolated Public Portal",
+      },
+    ],
+    impactAreas: [
+      {
+        area: "Social",
+        impact: "Faster access to updated land information and reduced surveyor workload.",
+      },
+      {
+        area: "Economic",
+        impact: "Lower surveying costs and improved cadastral productivity.",
+      },
+      {
+        area: "Environmental",
+        impact: "Fewer field visits and reduced paper-based workflows.",
+      },
+      {
+        area: "Government",
+        impact: "Faster urban cadastral modernization and improved land record reliability.",
+      },
+    ],
+    evaluationHighlights: [
+      {
+        title: "Feasibility & Strategy",
+        detail:
+          "Pre-trained AI + open-source GIS + drone/ORI/DSM/GNSS inputs fine-tuned on cadastral datasets, reserving GNSS field checks for high-risk parcels and storing verified corrections for retraining.",
+      },
+      {
+        title: "Mathematical Models",
+        detail:
+          "Combines AI Model Weight Update, Building Height Calculation (DSM/DTM), Parcel Confidence Score, and Explainable Risk Score.",
+      },
+      {
+        title: "Research References",
+        detail:
+          "Informed by SVAMITVA Scheme (DoLR), AIKosh, ISRO Bhuvan Geoportal, Naksha Portal (DoLR), ISPRS Potsdam Dataset, and Project Vaayu.",
+      },
+    ],
+    futureScope: [
+      "Real-time GNSS/CORS integration",
+      "AI feedback and retraining pipeline",
+      "Advanced cadastral change detection",
+      "Multi-city scalable deployment",
+      "Digital Twin ready 3D cadastral visualization",
+    ],
+    liveUrl: "https://pixel2-parcel-oi497xxps-bharath-f75f.vercel.app",
+    githubUrl: "https://github.com/bharathkumar3251/Pixel2Parcel",
+  },
+  {
+    index: "03",
+    tier: "basic",
+    title: "AgriMate",
     slug: "agrimate",
-    tagline: "Smart farming assistant",
+    subtitle: "Smart Farming Support System",
+    category: "Full Stack Engineering",
+    shortCategory: "Basic Project · Offline-First AgriTech",
+    visualTheme: "agriculture",
+    featured: false,
+    contextTag: "Bilingual EN/Tamil Farmer Companion · Node.js + MongoDB",
     description:
-      "Crop recommendation, disease detection and market insight in one assistant built for small farms.",
-    category: "AI / ML",
-    featured: true,
-    year: "2026",
-    coverImage: DUMMY.project[1],
-    screenshots: shots(1),
+      "A comprehensive, offline-first web application supporting Indian farmers with real-time crop prices, 5-day weather forecasts, bilingual English & Tamil AI voice assistant, government schemes, soil testing, pest alerts, and a farmer marketplace.",
     overview:
-      "AGRIMATE helps small and medium farmers make better decisions each season with crop recommendations, leaf-disease detection from a phone photo, and local price trends.",
+      "AgriMate is a mobile-friendly, offline-first Smart Farming Support System built with semantic HTML5, CSS3, Vanilla JavaScript, a framework-free Node.js core HTTP backend, and MongoDB. It unifies 14 farmer-centric modules spanning market price forecasting, location-based weather alerts, English/Tamil voice navigation, scheme eligibility checks, soil NPK fertilizer guidance, AI pest/disease alerts, profitability analytics, and farmer-to-farmer commerce.",
     problem:
-      "Small farmers rarely have access to agronomy advice. Wrong crop choices and late disease detection cause avoidable losses every single season.",
+      "Indian farmers often lack unified, regional-language access to district-level mandi crop prices, hyperlocal weather warnings, government scheme eligibility checks, and reliable offline tools in low-connectivity rural areas.",
     solution:
-      "A mobile-first assistant combining a soil and weather based recommendation model, a CNN leaf-disease classifier, and a price trend module — all in a low-bandwidth interface.",
+      "Built an offline-first PWA-ready web application using Vanilla JavaScript managers (`LanguageManager`, `VoiceAssistant`, `WeatherManager`, `CropPricesManager`, `AgrimateApp`) paired with a dependency-free Node.js HTTP server (`20+` REST endpoints) and MongoDB with in-memory fallback.",
     features: [
-      { title: "Crop recommendation", description: "Soil, weather and season aware suggestions." },
-      { title: "Disease detection", description: "Leaf image classification with treatment guidance." },
-      { title: "Price trends", description: "Local mandi price history and simple forecasts." },
-      { title: "Offline-friendly UI", description: "Works on low bandwidth with cached results." },
-      { title: "Regional language", description: "Content localised for regional readability." },
+      "Crop Price Management by state/district with forecasting & offline cache",
+      "5-Day Weather Forecasting with UV, rainfall, humidity & farming alerts",
+      "Bilingual AI Voice Assistant (English & Tamil speech recognition)",
+      "Government Schemes directory, eligibility checker & bookmarking",
+      "Soil Testing & AI NPK fertilizer / crop recommendations",
+      "Pest & Disease Alert database with AI image disease detection",
+      "Farmer Marketplace, Loan/Crop Insurance & Profitability Calculator",
+      "Seasonal Kharif/Rabi/Summer planning, 24/7 Helpline & Offline PWA sync",
     ],
-    technologies: stack(
-      ["React", "Tailwind CSS"],
-      ["Flask", "Python"],
-      ["TensorFlow", "Scikit-learn", "NumPy"],
-      ["MongoDB"],
-    ),
-    architectureImage: DUMMY.architecture,
-    contribution: [
-      "Trained and fine-tuned the leaf-disease CNN and packaged it for inference.",
-      "Built the recommendation API and the caching layer for offline use.",
-      "Designed the mobile-first interface and localisation structure.",
+    technologies: [
+      {
+        group: "Frontend & Offline",
+        items: [
+          "HTML5",
+          "CSS3",
+          "Vanilla JavaScript",
+          "LocalStorage API",
+          "Service Workers",
+          "Font Awesome",
+        ],
+      },
+      {
+        group: "Backend (No Express)",
+        items: ["Node.js Core HTTP", "Custom Router", "CORS", "Async/Await", "20+ REST Endpoints"],
+      },
+      {
+        group: "Database & Fallback",
+        items: ["MongoDB (Local / Atlas)", "Connection Pooling", "In-Memory Fallback Storage"],
+      },
+      {
+        group: "JS Managers & i18n",
+        items: ["LanguageManager (EN/TA)", "VoiceAssistant", "WeatherManager", "CropPricesManager"],
+      },
     ],
-    challenges: [
-      "Field images are noisy — lighting and background variation hurt classifier accuracy badly.",
-      "Keeping the model small enough for cheap hosting and fast mobile responses.",
+    allTech: [
+      "HTML5",
+      "CSS3",
+      "Vanilla JavaScript",
+      "Node.js",
+      "MongoDB",
+      "REST APIs",
+      "Web Speech API",
+      "Service Workers",
+      "English / Tamil",
     ],
-    outcome: [
-      "94% validation accuracy on the curated leaf-disease dataset.",
-      "Piloted with a small group of test users for feedback.",
+    architectureNodes: [
+      {
+        layer: "Offline-First Frontend",
+        tech: "HTML5 · CSS3 · Vanilla JS · LocalStorage · Service Workers",
+        role: "Delivers 14 agricultural modules with English/Tamil switching, speech navigation, and automatic background sync when online.",
+      },
+      {
+        layer: "Node.js Core HTTP API",
+        tech: "Node.js HTTP Module · Custom Router · 20+ Endpoints",
+        role: "Handles /api/crops, /api/prices, /api/schemes, /api/users, and /api/health without external framework overhead.",
+      },
+      {
+        layer: "MongoDB & Caching Layer",
+        tech: "MongoDB (Local / Atlas) · 24h Price / 1h Weather / 7d Scheme Cache",
+        role: "Persists crops, schemes, and farmer profiles with connection pooling and graceful in-memory fallback.",
+      },
     ],
-    githubUrl: "https://github.com/your-github-handle/agrimate",
-    liveUrl: "https://agrimate.example.com",
-  },
-  {
-    title: "JobGuard AI",
-    slug: "jobguard-ai",
-    tagline: "AI-powered fake job scam detection",
-    description:
-      "Scores job postings for scam risk using explainable NLP signals and recruiter reputation checks.",
-    category: "AI / ML",
-    featured: true,
-    year: "2026",
-    coverImage: DUMMY.project[2],
-    screenshots: shots(2),
-    overview:
-      "JobGuard AI analyses a job posting and returns a risk score with human-readable reasons, helping students avoid fraudulent listings and fee-based scams.",
-    problem:
-      "Fake job listings target students aggressively. Most victims cannot tell a legitimate posting from a scam until money has already changed hands.",
-    solution:
-      "An NLP classifier on posting text combined with heuristic signals — payment requests, domain age, contact channels — surfaced as an explainable risk breakdown.",
-    features: [
-      { title: "Risk score", description: "0–100 scam likelihood with confidence band." },
-      { title: "Explainability", description: "Highlighted phrases that drove the score." },
-      { title: "Domain checks", description: "Recruiter email and domain reputation signals." },
-      { title: "Browser paste", description: "Paste any posting and get an instant verdict." },
-      { title: "Report history", description: "Saved analyses for comparison." },
+    showcaseImage: "/projects/agrimate/showcase.jpg",
+    directoryTree: `Agrimate/
+├── frontend/
+│   ├── index.html                 # Main responsive UI (English & Tamil)
+│   ├── styles/main.css            # Farm theme styling (1000+ lines, WCAG 2.1)
+│   ├── scripts/
+│   │   ├── main.js                # AgrimateApp core logic
+│   │   ├── voiceAssistant.js      # Bilingual speech recognition & synthesis
+│   │   ├── weather.js             # WeatherManager (5-day & geolocation)
+│   │   ├── cropPrices.js          # CropPricesManager & forecasting
+│   │   └── language.js            # LanguageManager (EN / TA persistence)
+│   └── assets/                    # Images & icons
+├── backend/
+│   ├── server.js                  # Node.js core HTTP server (No Express)
+│   ├── db/mongoConnection.js      # MongoDB connection pooling & fallback
+│   ├── models/                    # crops.js, schemes.js, users.js
+│   └── controllers/               # cropController, schemeController, userController
+├── package.json
+└── README.md`,
+    operationalLoop: [
+      "SELECT LANGUAGE (EN/TA)",
+      "VOICE / SEARCH INPUT",
+      "CROP & WEATHER CHECK",
+      "SOIL & PEST DIAGNOSIS",
+      "SCHEME ELIGIBILITY",
+      "PROFITABILITY & MARKET",
+      "OFFLINE CACHE SYNC",
     ],
-    technologies: stack(
-      ["React", "TypeScript", "Tailwind CSS"],
-      ["FastAPI", "Node.js"],
-      ["Scikit-learn", "Pandas"],
-      ["PostgreSQL"],
-    ),
-    architectureImage: DUMMY.architecture,
-    contribution: [
-      "Built the labelled dataset pipeline and the text classification model.",
-      "Implemented the explainability layer that maps model weights back to phrases.",
-      "Developed the full frontend and result visualisation.",
+    evaluationHighlights: [
+      {
+        title: "Framework-Free Node.js HTTP Server",
+        detail:
+          "Built directly on Node's core HTTP module with custom URL pattern routing, CORS headers, try-catch error boundaries, and graceful MongoDB fallback.",
+      },
+      {
+        title: "Offline-First Caching Strategy",
+        detail:
+          "Caches crop prices (24h), weather (1h), schemes (7d), and language/user preferences in LocalStorage & Service Workers for low-connectivity farms.",
+      },
+      {
+        title: "Bilingual EN & Tamil Voice Accessibility",
+        detail:
+          "Complete English and Tamil translation coverage paired with Web Speech recognition and audio guidance via VoiceAssistant.",
+      },
     ],
-    challenges: [
-      "Class imbalance — genuine listings vastly outnumber confirmed scams.",
-      "Avoiding false positives that would discredit legitimate small companies.",
+    futureScope: [
+      "Video tutorials for farming techniques & telemedicine advisory",
+      "Payment gateway integration for the farmer marketplace",
+      "SMS alerts for crop price changes",
+      "Mobile app (React Native / Flutter) & IoT sensor integration",
+      "Blockchain supply chain tracking & ML crop recommendations",
     ],
-    outcome: [
-      "0.93 F1 score on the held-out evaluation set.",
-      "Demoed at a hackathon and shortlisted for the final round.",
+    localSetup: [
+      {
+        label: "1. Configure MongoDB & Start Backend",
+        commands: [
+          "cd Agrimate",
+          "npm install",
+          "",
+          "# Option A: Local MongoDB (mongod), or Option B: Atlas",
+          "set MONGO_URL=mongodb+srv://username:password@cluster.mongodb.net/agrimate",
+          "npm start",
+        ],
+        note: "Backend API runs at http://localhost:3000/api (GET /api/health).",
+      },
+      {
+        label: "2. Serve Frontend",
+        commands: [
+          "cd frontend",
+          "python -m http.server 8000",
+          "# Or: npx http-server frontend -p 8000",
+        ],
+        note: "Visit http://localhost:8000 in your browser.",
+      },
     ],
-    githubUrl: "https://github.com/your-github-handle/jobguard-ai",
-    liveUrl: "https://jobguard.example.com",
-  },
-  {
-    title: "AgentFlow AI",
-    slug: "agentflow-ai",
-    tagline: "Multi-agent business operating system",
-    description:
-      "Coordinated AI agents that handle research, drafting and follow-ups across a small business workflow.",
-    category: "AI / ML",
-    featured: true,
-    year: "2026",
-    coverImage: DUMMY.project[3],
-    screenshots: shots(3),
-    overview:
-      "AgentFlow AI lets a small team describe a business process once and have specialised agents execute it — research, draft, review and hand off with a human in the loop.",
-    problem:
-      "Small teams drown in repetitive knowledge work. Single-prompt AI tools do not carry context across a multi-step process.",
-    solution:
-      "A task graph where each node is an agent with tools and memory, plus a review console where humans approve or redirect steps.",
-    features: [
-      { title: "Agent graph", description: "Visual builder for multi-step agent workflows." },
-      { title: "Human in the loop", description: "Approval gates before any external action." },
-      { title: "Shared memory", description: "Context carried across every step of a run." },
-      { title: "Run history", description: "Replayable traces for every workflow execution." },
-      { title: "Tool registry", description: "Pluggable tools with scoped permissions." },
-    ],
-    technologies: stack(["React", "TypeScript", "Tailwind CSS"], ["FastAPI", "Node.js"], ["Python", "Pandas"], ["PostgreSQL"]),
-    architectureImage: DUMMY.architecture,
-    contribution: [
-      "Designed the agent orchestration model and the run-trace format.",
-      "Built the visual workflow editor and the review console.",
-    ],
-    challenges: [
-      "Preventing runaway agent loops while keeping workflows flexible.",
-      "Designing a trace UI that stays readable for long runs.",
-    ],
-    outcome: ["Ran 200+ internal test workflows with a 91% completion rate."],
-    githubUrl: "https://github.com/your-github-handle/agentflow-ai",
-    liveUrl: "https://agentflow.example.com",
-  },
-  {
-    title: "Pawlio",
-    slug: "pawlio",
-    tagline: "Pet adoption UI/UX platform",
-    description: "A warm, trustworthy adoption experience with shelter profiles and match-based discovery.",
-    category: "UI/UX",
-    featured: false,
-    year: "2025",
-    coverImage: DUMMY.project[4],
-    screenshots: shots(4),
-    overview:
-      "Pawlio reimagines pet adoption as a guided, emotionally warm journey instead of a list of listings.",
-    problem: "Adoption sites feel like classifieds — cold, cluttered and hard to trust.",
-    solution:
-      "A design system and prototype built around match questions, shelter transparency and post-adoption support.",
-    features: [
-      { title: "Match flow", description: "Lifestyle questions that shape recommendations." },
-      { title: "Shelter profiles", description: "Verified shelters with transparent history." },
-      { title: "Adoption tracker", description: "Status timeline from application to home." },
-      { title: "Design system", description: "Complete component library in Figma." },
-    ],
-    technologies: stack(["React", "Tailwind CSS", "Figma"], [], [], [], ["Figma", "Git"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Owned research, wireframes, the design system and the coded prototype."],
-    challenges: ["Balancing emotional warmth with the credibility adoption requires."],
-    outcome: ["Prototype tested with 15 users; task success rate improved from 62% to 90%."],
-    githubUrl: "https://github.com/your-github-handle/pawlio",
-    liveUrl: "https://pawlio.example.com",
-  },
-  {
-    title: "Script2Scene",
-    slug: "script2scene",
-    tagline: "AI-assisted scene visualization",
-    description: "Turns screenplay text into storyboard-ready scene frames and shot notes.",
-    category: "AI / ML",
-    featured: false,
-    year: "2025",
-    coverImage: DUMMY.project[5],
-    screenshots: shots(5),
-    overview:
-      "Script2Scene parses a screenplay, extracts scene structure and generates a visual storyboard with suggested shot types.",
-    problem: "Storyboarding is slow and expensive for student filmmakers and indie creators.",
-    solution: "Scene parsing plus generative visuals with an editable board and export to PDF.",
-    features: [
-      { title: "Script parser", description: "Extracts scenes, characters and locations." },
-      { title: "Frame generation", description: "Visual frame per scene beat." },
-      { title: "Shot suggestions", description: "Recommended camera framing per beat." },
-      { title: "PDF export", description: "Share-ready storyboard document." },
-    ],
-    technologies: stack(["React", "Tailwind CSS"], ["FastAPI"], ["Python", "NumPy"], ["MongoDB"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Built the script parsing pipeline and the storyboard editor."],
-    challenges: ["Keeping character and location visuals consistent across frames."],
-    outcome: ["Cut storyboard drafting time from days to under an hour in tests."],
-    githubUrl: "https://github.com/your-github-handle/script2scene",
-    liveUrl: "https://script2scene.example.com",
-  },
-  {
-    title: "CampusConnect",
-    slug: "campusconnect",
-    tagline: "Event and club platform for campuses",
-    description: "A single hub for club events, registrations and attendance across a college campus.",
-    category: "Web Development",
-    featured: false,
-    year: "2025",
-    coverImage: DUMMY.project[6],
-    screenshots: shots(0),
-    overview: "CampusConnect replaces scattered WhatsApp announcements with one structured event platform.",
-    problem: "Students miss events because information lives across dozens of unofficial groups.",
-    solution: "A club directory, event calendar, QR-based attendance and a personalised student feed.",
-    features: [
-      { title: "Event calendar", description: "Campus-wide calendar with filters." },
-      { title: "QR attendance", description: "Fast check-in for organisers." },
-      { title: "Club directory", description: "Profiles, members and past events." },
-      { title: "Personal feed", description: "Recommendations by interest." },
-    ],
-    technologies: stack(["React", "Tailwind CSS"], ["Node.js", "FastAPI"], [], ["PostgreSQL"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Built the frontend, the event data model and the QR attendance flow."],
-    challenges: ["Handling event conflicts and duplicate registrations cleanly."],
-    outcome: ["Used to run several test events with over 300 registrations."],
-    githubUrl: "https://github.com/your-github-handle/campusconnect",
-    liveUrl: "https://campusconnect.example.com",
-  },
-  {
-    title: "MediTrack",
-    slug: "meditrack",
-    tagline: "Health record timeline",
-    description: "A personal medical timeline that turns scattered reports into a readable health history.",
-    category: "Web Development",
-    featured: false,
-    year: "2025",
-    coverImage: DUMMY.project[7],
-    screenshots: shots(1),
-    overview: "MediTrack organises prescriptions, lab reports and visits into one chronological record.",
-    problem: "Medical history lives in paper folders and random photos on a phone.",
-    solution: "Structured record entry, OCR for report uploads and a shareable summary view.",
-    features: [
-      { title: "Health timeline", description: "Chronological view of every record." },
-      { title: "Report OCR", description: "Extracts values from uploaded lab reports." },
-      { title: "Trend charts", description: "Track key values across time." },
-      { title: "Share summary", description: "Doctor-friendly one page export." },
-    ],
-    technologies: stack(["React", "Tailwind CSS"], ["FastAPI"], ["Pandas"], ["PostgreSQL"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Built the timeline UI, chart layer and OCR ingestion service."],
-    challenges: ["Report layouts vary wildly, making reliable extraction hard."],
-    outcome: ["Extraction accuracy of 88% across the sample report set."],
-    githubUrl: "https://github.com/your-github-handle/meditrack",
-    liveUrl: "https://meditrack.example.com",
-  },
-  {
-    title: "UrbanPulse",
-    slug: "urbanpulse",
-    tagline: "City mobility data explorer",
-    description: "Interactive analysis of city traffic and transit data with clear, opinionated visuals.",
-    category: "Data Science",
-    featured: false,
-    year: "2025",
-    coverImage: DUMMY.project[8],
-    screenshots: shots(2),
-    overview: "UrbanPulse explores open mobility datasets to find where a city actually slows down.",
-    problem: "Open mobility data is published but almost never made understandable to citizens.",
-    solution: "A cleaned dataset pipeline plus an explorable dashboard with story-driven charts.",
-    features: [
-      { title: "Corridor analysis", description: "Slowdown hotspots across the day." },
-      { title: "Transit overlay", description: "Compare road and transit performance." },
-      { title: "Story mode", description: "Guided narrative through key findings." },
-    ],
-    technologies: stack(["React", "Tailwind CSS"], ["Flask"], ["Pandas", "NumPy", "Scikit-learn"], ["PostgreSQL"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Owned the data pipeline, analysis notebooks and the dashboard."],
-    challenges: ["Merging inconsistent open datasets with different time granularity."],
-    outcome: ["Identified five recurring congestion corridors from three years of data."],
-    githubUrl: "https://github.com/your-github-handle/urbanpulse",
-    liveUrl: "https://urbanpulse.example.com",
-  },
-  {
-    title: "ResumeRank",
-    slug: "resumerank",
-    tagline: "Resume-to-JD matching engine",
-    description: "Scores a resume against a job description and suggests concrete improvements.",
-    category: "AI / ML",
-    featured: false,
-    year: "2026",
-    coverImage: DUMMY.project[9],
-    screenshots: shots(3),
-    overview: "ResumeRank helps students tailor their resume to a specific role with actionable gaps.",
-    problem: "Students send one generic resume everywhere and never learn why they were filtered out.",
-    solution: "Semantic matching between resume sections and JD requirements with a rewrite checklist.",
-    features: [
-      { title: "Match score", description: "Section-level alignment with the JD." },
-      { title: "Gap list", description: "Missing skills and keywords, ranked." },
-      { title: "Rewrite hints", description: "Suggested phrasing for weak bullets." },
-    ],
-    technologies: stack(["React", "TypeScript"], ["FastAPI"], ["Scikit-learn", "Pandas"], ["MongoDB"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Built the matching model and the scoring interface."],
-    challenges: ["Avoiding keyword-stuffing advice that hurts real readability."],
-    outcome: ["Tested on 40 resumes with consistently useful gap suggestions."],
-    githubUrl: "https://github.com/your-github-handle/resumerank",
-    liveUrl: "https://resumerank.example.com",
-  },
-  {
-    title: "HackKit",
-    slug: "hackkit",
-    tagline: "Hackathon starter toolkit",
-    description: "An opinionated starter that gets a hackathon team from idea to demo in hours.",
-    category: "Hackathon",
-    featured: false,
-    year: "2025",
-    coverImage: DUMMY.project[10],
-    screenshots: shots(4),
-    overview: "HackKit bundles auth-free scaffolding, UI primitives and deploy scripts for hackathons.",
-    problem: "Teams waste the first six hours of every hackathon on boilerplate.",
-    solution: "A pre-wired template with routing, components, charts and one-command deploy.",
-    features: [
-      { title: "Instant scaffold", description: "Project running in under a minute." },
-      { title: "UI primitives", description: "Cards, charts and forms ready to use." },
-      { title: "Deploy script", description: "One command to a public URL." },
-    ],
-    technologies: stack(["React", "TypeScript", "Tailwind CSS"], ["Node.js"], [], [], ["Git", "Docker", "VS Code"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Created the template, the component library and the deploy tooling."],
-    challenges: ["Keeping the starter minimal while still genuinely useful."],
-    outcome: ["Used by three teams across two hackathons."],
-    githubUrl: "https://github.com/your-github-handle/hackkit",
-    liveUrl: "https://hackkit.example.com",
-  },
-  {
-    title: "EchoNotes",
-    slug: "echonotes",
-    tagline: "Lecture audio to structured notes",
-    description: "Transcribes lectures and reorganises them into topic-wise revision notes.",
-    category: "Other",
-    featured: false,
-    year: "2026",
-    coverImage: DUMMY.project[11],
-    screenshots: shots(5),
-    overview: "EchoNotes converts long lecture recordings into structured, searchable study material.",
-    problem: "Recorded lectures are impossible to revise from an hour before an exam.",
-    solution: "Transcription plus topic segmentation and automatic summary and question generation.",
-    features: [
-      { title: "Transcription", description: "Accurate speech-to-text with speaker hints." },
-      { title: "Topic segments", description: "Auto-split into revisable sections." },
-      { title: "Question bank", description: "Generated practice questions per topic." },
-    ],
-    technologies: stack(["React", "Tailwind CSS"], ["FastAPI"], ["Python", "NumPy"], ["MongoDB"]),
-    architectureImage: DUMMY.architecture,
-    contribution: ["Built the segmentation logic and the notes reader interface."],
-    challenges: ["Noisy classroom audio degrades transcription quality significantly."],
-    outcome: ["Reduced revision prep time by roughly half in personal use."],
-    githubUrl: "https://github.com/your-github-handle/echonotes",
-    liveUrl: "https://echonotes.example.com",
+    githubUrl: "https://github.com/DEEPAK896-FDL/AgriMate",
   },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+export const basicProjects = projects.filter((p) => p.tier === "basic");
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

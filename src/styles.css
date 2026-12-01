@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system — "Copper on Graphite"
- * Dark-first premium portfolio system. All colors in oklch.
+ * Design System — "NEURAL IDENTITY (BK)"
+ * Dark-first AI research lab & architectural product showcase.
+ * Individual dark and light palettes with accessible contrast.
  */
 
 @theme inline {
@@ -43,72 +44,94 @@
   --color-ring: var(--ring);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-indigo: var(--indigo);
+  --color-violet: var(--violet);
   --color-ring-offset-background: var(--background);
 }
 
 :root {
-  /* dark is the default theme */
   --radius: 0.75rem;
-  --background: oklch(0.16 0.006 264);
-  --foreground: oklch(0.97 0.003 264);
-  --surface: oklch(0.2 0.007 264);
-  --surface-2: oklch(0.24 0.008 264);
-  --card: oklch(0.2 0.007 264);
-  --card-foreground: oklch(0.97 0.003 264);
-  --popover: oklch(0.19 0.007 264);
-  --popover-foreground: oklch(0.97 0.003 264);
-  --primary: oklch(0.78 0.135 62);
-  --primary-foreground: oklch(0.18 0.02 62);
-  --secondary: oklch(0.26 0.008 264);
-  --secondary-foreground: oklch(0.95 0.003 264);
-  --muted: oklch(0.26 0.008 264);
-  --muted-foreground: oklch(0.72 0.012 264);
-  --accent: oklch(0.78 0.135 62);
-  --accent-foreground: oklch(0.18 0.02 62);
-  --destructive: oklch(0.63 0.21 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.78 0.135 62 / 60%);
+  --background: #05070d;
+  --foreground: #f4f4f5;
+  --surface: #0b101b;
+  --surface-2: #101622;
+  --card: #0b101b;
+  --card-foreground: #f4f4f5;
+  --popover: #0d1320;
+  --popover-foreground: #f4f4f5;
+  --primary: #00e5ff;
+  --primary-foreground: #05070d;
+  --secondary: #101622;
+  --secondary-foreground: #f4f4f5;
+  --muted: #101622;
+  --muted-foreground: #94a3b8;
+  --accent: #6366f1;
+  --accent-foreground: #f4f4f5;
+  --indigo: #6366f1;
+  --violet: #a78bfa;
+  --destructive: #ef4444;
+  --destructive-foreground: #f4f4f5;
+  --border: rgba(148, 163, 184, 0.14);
+  --input: rgba(148, 163, 184, 0.2);
+  --ring: rgba(0, 229, 255, 0.45);
 
-  --gradient-hero: radial-gradient(
-      70% 60% at 15% 0%,
-      color-mix(in oklab, var(--primary) 14%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(50% 50% at 95% 10%, oklch(0.5 0.08 250 / 18%), transparent 70%);
+  --gradient-hero:
+    radial-gradient(58% 54% at 18% 10%, rgba(0, 229, 255, 0.085), transparent 72%),
+    radial-gradient(48% 52% at 86% 18%, rgba(99, 102, 241, 0.11), transparent 72%),
+    radial-gradient(40% 45% at 62% 88%, rgba(167, 139, 250, 0.06), transparent 75%);
   --gradient-line: linear-gradient(
     90deg,
     transparent,
-    color-mix(in oklab, var(--primary) 60%, transparent),
+    rgba(0, 229, 255, 0.45),
+    rgba(99, 102, 241, 0.45),
     transparent
   );
-  --shadow-soft: 0 1px 0 0 oklch(1 0 0 / 6%) inset, 0 20px 40px -24px oklch(0 0 0 / 70%);
-  --shadow-lift: 0 1px 0 0 oklch(1 0 0 / 8%) inset, 0 32px 60px -28px oklch(0 0 0 / 80%);
+  --grid-dot: rgba(148, 163, 184, 0.16);
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --shadow-soft: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -28px rgba(0, 0, 0, 0.85);
+  --shadow-lift: 0 1px 0 0 rgba(0, 229, 255, 0.12) inset, 0 32px 64px -30px rgba(0, 0, 0, 0.92);
 }
 
 .light {
-  --background: oklch(0.985 0.002 90);
-  --foreground: oklch(0.19 0.008 264);
-  --surface: oklch(1 0 0);
-  --surface-2: oklch(0.965 0.003 90);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.008 264);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.008 264);
-  --primary: oklch(0.55 0.14 55);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.004 90);
-  --secondary-foreground: oklch(0.25 0.008 264);
-  --muted: oklch(0.955 0.004 90);
-  --muted-foreground: oklch(0.46 0.012 264);
-  --accent: oklch(0.55 0.14 55);
-  --accent-foreground: oklch(0.99 0 0);
-  --border: oklch(0.2 0.01 264 / 12%);
-  --input: oklch(0.2 0.01 264 / 16%);
-  --ring: oklch(0.55 0.14 55 / 45%);
-  --shadow-soft: 0 12px 30px -22px oklch(0.2 0.02 264 / 45%);
-  --shadow-lift: 0 26px 50px -26px oklch(0.2 0.02 264 / 40%);
+  --background: #f8fafc;
+  --foreground: #090d16;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --card: #ffffff;
+  --card-foreground: #090d16;
+  --popover: #ffffff;
+  --popover-foreground: #090d16;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #0f172a;
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+  --accent: #4f46e5;
+  --accent-foreground: #ffffff;
+  --indigo: #4f46e5;
+  --violet: #7c3aed;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(15, 23, 42, 0.1);
+  --input: rgba(15, 23, 42, 0.15);
+  --ring: rgba(2, 132, 199, 0.4);
+
+  --gradient-hero:
+    radial-gradient(58% 54% at 18% 10%, rgba(2, 132, 199, 0.08), transparent 72%),
+    radial-gradient(48% 52% at 86% 18%, rgba(79, 70, 229, 0.08), transparent 72%),
+    radial-gradient(40% 45% at 62% 88%, rgba(124, 58, 237, 0.05), transparent 75%);
+  --gradient-line: linear-gradient(
+    90deg,
+    transparent,
+    rgba(2, 132, 199, 0.35),
+    rgba(79, 70, 229, 0.35),
+    transparent
+  );
+  --grid-dot: rgba(15, 23, 42, 0.13);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --shadow-soft: 0 1px 0 0 rgba(255, 255, 255, 0.8) inset, 0 16px 36px -24px rgba(15, 23, 42, 0.14);
+  --shadow-lift: 0 28px 54px -26px rgba(15, 23, 42, 0.18);
 }
 
 @layer base {
@@ -118,6 +141,13 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -125,6 +155,8 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   h1,
@@ -132,11 +164,12 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    background: color-mix(in oklab, var(--primary) 26%, transparent);
+    color: var(--color-foreground);
   }
 
   :focus-visible {
@@ -148,7 +181,7 @@
 @utility container-page {
   width: 100%;
   margin-inline: auto;
-  max-width: 78rem;
+  max-width: 80rem;
   padding-inline: 1.25rem;
 }
 
@@ -156,6 +189,13 @@
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility glass-panel {
+  background-color: color-mix(in oklab, var(--color-surface-2) 78%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
 }
 
@@ -170,4 +210,27 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-primary);
+}
+
+@utility neural-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility neural-dots-bg {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility text-gradient-neural {
+  background: linear-gradient(115deg, var(--primary) 0%, var(--indigo) 56%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility portal-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

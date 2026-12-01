@@ -1,107 +1,74 @@
-import { DUMMY } from "./assets";
-
-export type CertificateCategory = "Programming" | "AI/ML" | "Web Development" | "Data Science" | "Other";
+export type CertificateCategory = "Academic & Industry" | "Hackathon" | "Internship";
 
 export type Certificate = {
   id: string;
   title: string;
-  organization: string;
-  date: string;
+  issuer: string;
+  year: string;
   category: CertificateCategory;
-  /** Replace with /certificates/<file>.jpg */
-  image: string;
-  verificationUrl: string;
+  note: string;
+  verificationUrl?: string;
 };
 
 export const certificateCategories: (CertificateCategory | "All")[] = [
   "All",
-  "Programming",
-  "AI/ML",
-  "Web Development",
-  "Data Science",
-  "Other",
+  "Academic & Industry",
+  "Internship",
+  "Hackathon",
 ];
 
 export const certificates: Certificate[] = [
   {
-    id: "cert-01",
-    title: "Problem Solving (Advanced)",
-    organization: "HackerRank",
-    date: "Mar 2026",
-    category: "Programming",
-    image: DUMMY.certificate[0],
-    verificationUrl: "https://example.com/verify/cert-01",
+    id: "nptel-design-thinking",
+    title: "Design Thinking Primer A",
+    issuer: "NPTEL",
+    year: "2026",
+    category: "Academic & Industry",
+    note: "Certification in human-centered problem framing and iterative solution design.",
   },
   {
-    id: "cert-02",
-    title: "Machine Learning Specialization",
-    organization: "DeepLearning.AI",
-    date: "Jan 2026",
-    category: "AI/ML",
-    image: DUMMY.certificate[1],
-    verificationUrl: "https://example.com/verify/cert-02",
+    id: "oracle-java-dbms",
+    title: "Java Programming, Database Management System",
+    issuer: "Oracle Academy",
+    year: "2026",
+    category: "Academic & Industry",
+    note: "Verified coursework covering Java OOP foundations and relational database management.",
   },
   {
-    id: "cert-03",
-    title: "Full-Stack Web Development",
-    organization: "Meta",
-    date: "Nov 2025",
-    category: "Web Development",
-    image: DUMMY.certificate[2],
-    verificationUrl: "https://example.com/verify/cert-03",
+    id: "swynex-internship-cert",
+    title: "Full Stack Development Internship",
+    issuer: "SWYNEX Technologies",
+    year: "2026",
+    category: "Internship",
+    note: "Completed internship building and deploying NalamCamp (JavaScript, Spring Boot, MySQL).",
+    verificationUrl:
+      "https://drive.google.com/file/d/1kQ6Mut6kkGQjMLrf0jfizKIQRYSqlmv-/view?usp=drivesdk",
   },
   {
-    id: "cert-04",
-    title: "Data Analysis with Python",
-    organization: "IBM SkillsBuild",
-    date: "Sep 2025",
-    category: "Data Science",
-    image: DUMMY.certificate[3],
-    verificationUrl: "https://example.com/verify/cert-04",
+    id: "creatathon-cert",
+    title: "Creatathon — Winner",
+    issuer: "Internal College Hackathon",
+    year: "2026",
+    category: "Hackathon",
+    note: "First place hackathon winning credential.",
+    verificationUrl: "https://lnkd.in/p/g37sVTjf",
   },
   {
-    id: "cert-05",
-    title: "Python (Basic) Certification",
-    organization: "HackerRank",
-    date: "Aug 2025",
-    category: "Programming",
-    image: DUMMY.certificate[4],
-    verificationUrl: "https://example.com/verify/cert-05",
+    id: "squidhack-cert",
+    title: "SquidHack’26 — Finalist",
+    issuer: "SquidHack’26",
+    year: "2026",
+    category: "Hackathon",
+    note: "Finalist recognition credential.",
+    verificationUrl: "https://lnkd.in/p/gM2EHcED",
   },
   {
-    id: "cert-06",
-    title: "Deep Learning with TensorFlow",
-    organization: "Coursera",
-    date: "Jul 2025",
-    category: "AI/ML",
-    image: DUMMY.certificate[5],
-    verificationUrl: "https://example.com/verify/cert-06",
-  },
-  {
-    id: "cert-07",
-    title: "SQL for Data Science",
-    organization: "Google Cloud",
-    date: "Jun 2025",
-    category: "Data Science",
-    image: DUMMY.certificate[1],
-    verificationUrl: "https://example.com/verify/cert-07",
-  },
-  {
-    id: "cert-08",
-    title: "Responsive Web Design",
-    organization: "freeCodeCamp",
-    date: "Apr 2025",
-    category: "Web Development",
-    image: DUMMY.certificate[2],
-    verificationUrl: "https://example.com/verify/cert-08",
-  },
-  {
-    id: "cert-09",
-    title: "Design Thinking Workshop",
-    organization: "NPTEL",
-    date: "Feb 2025",
-    category: "Other",
-    image: DUMMY.certificate[0],
-    verificationUrl: "https://example.com/verify/cert-09",
+    id: "smartaithon-cert",
+    title: "SmartAithon’26 — Finalist (Individual)",
+    issuer: "SmartAithon’26",
+    year: "2026",
+    category: "Hackathon",
+    note: "Individual finalist recognition credential.",
+    verificationUrl: "https://lnkd.in/p/g2SmRZam",
   },
 ];
